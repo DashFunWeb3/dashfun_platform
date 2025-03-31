@@ -1,0 +1,16 @@
+#  env: Dev or Test or Prod
+env: Dev
+
+log_file: user_center.log
+
+service_ip: 127.0.0.1
+
+grpc_cfg:
+  serve_port: 8889
+
+nacos_cfg:
+  config_data_id: config-usercenter
+  service_name: user_center
+  server_addr: 127.0.0.1
+  port: 8848
+  rpc_port: 9848

@@ -1,0 +1,14 @@
+redis_cfg:
+  address: 127.0.0.1:6379
+  password:
+  db: 1
+
+mongo_cfg:
+  source: mongodb://127.0.0.1:27017/?maxPoolSize=20
+  data_base: DBUserCenter
+
+telegram_cfg:
+  token: 5000727001:AAG6yQP0jqpWO6sfa3p4Tw3QiET1rkcJ2XI/test
+
+grpc_cfg:
+  server_port: 8888

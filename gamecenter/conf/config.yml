@@ -1,0 +1,16 @@
+#  env: Dev or Test or Prod
+env_cfg:
+  env: Dev
+
+log_file: game_center.log
+
+grpc_cfg:
+  # auto generate port
+  serve_port: 0
+
+nacos_cfg:
+  config_data_id: config-gamecenter
+  service_name: game_center
+  server_addr: 127.0.0.1
+  port: 8848
+  rpc_port: 9848

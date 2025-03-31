@@ -1,0 +1,50 @@
+package server
+
+import (
+	"context"
+	"errors"
+	pb "github.com/dashfun_web3/api_proto/gen/userservice/v1"
+	"github.com/dashfun_web3/common/apperrors"
+	"github.com/dashfun_web3/common_data"
+	"github.com/google/wire"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/metadata"
+)
+
+var ProviderSet = wire.NewSet(NewGRPCServer, NewUserService)
+
+func NewGRPCServer(userServer *UserService) *grpc.Server {
+	s := grpc.NewServer()
+	pb.RegisterUserServiceServer(s, userServer)
+	return s
+}
+
+func GetAuthDataFromContext(ctx context.Context) (from common_data.DashFunUserFrom, authData string, err error) {
+	md, ok := metadata.FromIncomingContext(ctx)
+	if !ok {
+		return 0, "", errors.New("metadata not found")
+	}
+	authMethod := md["method"]
+	authToken := md["token"]
+
+	if len(authMethod) == 0 || len(authToken) == 0 {
+		return 0, "", apperrors.ErrAuthMetadataNotFound
+	}
+
+	method := authMethod[0]
+	authData = authToken[0]
+
+	switch method {
+	case "tma":
+		from = common_data.DF_UserFrom_TG
+	default:
+		return 0, "", apperrors.ErrUnknownChannel
+	}
+
+	return from, authData, nil
+}
+
+func NewAuthDataOutgoingContext(method, token string) context.Context {
+	md := metadata.Pairs("method", method, "token", token)
+	return metadata.NewOutgoingContext(context.Background(), md)
+}

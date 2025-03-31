@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package v1;
+
+option go_package = "github.com/dashfun_web3/api_proto/gen/userservice/v1;v1";
+option java_multiple_files = true;
+option java_package = "com.dashfun.api_proto.api.userservice.v1";
+option java_outer_classname = "UserServiceProtoV1";
+
+import "common/userdata.proto";
+import "google/protobuf/empty.proto";
+
+// 登录请求，referrerId为推荐人ID，验证信息在metadata里
+message LoginRequest {
+  string referrerId = 1;
+}
+
+message LoginResponse {
+  common.DashFunUserPb user = 1;
+}
+
+message GetUserRequest {
+  string userId = 1;
+}
+
+service UserService {
+  // 心跳请求，用户验证信息在metadata里
+  rpc HeartBeat(google.protobuf.Empty) returns(google.protobuf.Empty);
+
+  // 登录请求，referrerId为推荐人ID，验证信息在metadata里
+  rpc Login(LoginRequest) returns (LoginResponse);
+
+  // 获取用户信息，服务器调用，不需要验证
+  rpc GetUser(GetUserRequest) returns (common.DashFunUserPb);
+
+}

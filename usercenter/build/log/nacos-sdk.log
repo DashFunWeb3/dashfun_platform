@@ -1,0 +1,333 @@
+2025-03-22T20:21:51.729-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:21:51.734-0700	WARN	cache/disk_cache.go:193	read Config Content failed. cause file doesn't exist, file path: /mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/config/config-usercenter@@DEFAULT_GROUP@@dev_failover.
+2025-03-22T20:21:51.734-0700	INFO	rpc/rpc_client.go:157	init rpc client for name %!(EXTRA string=config-0-f6164f35-6482-49ba-a87f-7f20cb849fda)
+2025-03-22T20:21:51.734-0700	INFO	rpc/rpc_client.go:166	get app conn labels from client config map[] 
+2025-03-22T20:21:51.734-0700	INFO	rpc/rpc_client.go:168	get app conn labels from env map[] 
+2025-03-22T20:21:51.735-0700	INFO	rpc/rpc_client.go:171	final app conn labels : map[] 
+2025-03-22T20:21:51.736-0700	INFO	rpc/rpc_client.go:327	[RpcClient.Start] config-0-f6164f35-6482-49ba-a87f-7f20cb849fda try to connect to server on start up, server: {serverIp:127.0.0.1 serverPort:8848 serverGrpcPort:9848}
+2025-03-22T20:21:51.736-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:21:51.737-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:21:51.737-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:21:51.747-0700	INFO	util/common.go:96	Local IP:172.26.100.19
+2025-03-22T20:21:51.860-0700	INFO	rpc/rpc_client.go:337	config-0-f6164f35-6482-49ba-a87f-7f20cb849fda success to connect to server {serverIp:127.0.0.1 serverPort:8848 serverGrpcPort:9848} on start up, connectionId=1742700111756_172.17.0.1_47156
+2025-03-22T20:21:51.881-0700	WARN	cache/disk_cache.go:155	read cache file Config Encrypted Data Key failed. cause file doesn't exist, file path: /mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/config/encrypted-data-key/config-usercenter@@DEFAULT_GROUP@@dev.: file not exist
+2025-03-22T20:21:51.942-0700	ERROR	cache/disk_cache.go:75	read cacheDir:/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/naming/dev failed!err:open /mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/naming/dev: no such file or directory
+2025-03-22T20:21:51.943-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:21:51.943-0700	INFO	naming_http/push_receiver.go:89	udp server start, port: 55241
+2025-03-22T20:21:51.943-0700	INFO	rpc/rpc_client.go:157	init rpc client for name %!(EXTRA string=41ec5122-27e4-432e-a5ef-9757e7cc1bb9)
+2025-03-22T20:21:51.944-0700	INFO	rpc/rpc_client.go:166	get app conn labels from client config map[] 
+2025-03-22T20:21:51.944-0700	INFO	rpc/rpc_client.go:168	get app conn labels from env map[] 
+2025-03-22T20:21:51.944-0700	INFO	rpc/rpc_client.go:171	final app conn labels : map[] 
+2025-03-22T20:21:51.944-0700	INFO	rpc/rpc_client.go:327	[RpcClient.Start] 41ec5122-27e4-432e-a5ef-9757e7cc1bb9 try to connect to server on start up, server: {serverIp:127.0.0.1 serverPort:8848 serverGrpcPort:9848}
+2025-03-22T20:21:51.944-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:21:51.944-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:21:51.944-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:21:52.050-0700	INFO	rpc/rpc_client.go:337	41ec5122-27e4-432e-a5ef-9757e7cc1bb9 success to connect to server {serverIp:127.0.0.1 serverPort:8848 serverGrpcPort:9848} on start up, connectionId=1742700111947_172.17.0.1_47186
+2025-03-22T20:21:52.050-0700	INFO	naming_grpc/naming_grpc_proxy.go:95	register instance namespaceId:<dev>,serviceName:<user_center.service> with instance:<{"instanceId":"","ip":"127.0.0.1","port":8888,"weight":1,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"","serviceName":"","metadata":{},"instanceHeartBeatInterval":0,"ipDeleteTimeout":0,"instanceHeartBeatTimeOut":0}>
+2025-03-22T20:21:52.050-0700	INFO	rpc/rpc_client.go:486	41ec5122-27e4-432e-a5ef-9757e7cc1bb9 notify connected event to listeners , connectionId=1742700111947_172.17.0.1_47186
+2025-03-22T20:21:52.053-0700	INFO	naming_grpc/naming_grpc_proxy.go:95	register instance namespaceId:<dev>,serviceName:<user_center.service> with instance:<{"instanceId":"","ip":"127.0.0.1","port":8888,"weight":1,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"","serviceName":"","metadata":{},"instanceHeartBeatInterval":0,"ipDeleteTimeout":0,"instanceHeartBeatTimeOut":0}>
+2025-03-22T20:21:56.642-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:21:56.849-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:22:35.551-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:22:35.559-0700	WARN	cache/disk_cache.go:193	read Config Content failed. cause file doesn't exist, file path: /mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/config/config-usercenter@@DEFAULT_GROUP@@dev_failover.
+2025-03-22T20:22:35.559-0700	INFO	rpc/rpc_client.go:157	init rpc client for name %!(EXTRA string=config-0-545d7abe-da18-4365-9b11-3de24fc20a8b)
+2025-03-22T20:22:35.559-0700	INFO	rpc/rpc_client.go:166	get app conn labels from client config map[] 
+2025-03-22T20:22:35.559-0700	INFO	rpc/rpc_client.go:168	get app conn labels from env map[] 
+2025-03-22T20:22:35.559-0700	INFO	rpc/rpc_client.go:171	final app conn labels : map[] 
+2025-03-22T20:22:35.560-0700	INFO	rpc/rpc_client.go:327	[RpcClient.Start] config-0-545d7abe-da18-4365-9b11-3de24fc20a8b try to connect to server on start up, server: {serverIp:127.0.0.1 serverPort:8848 serverGrpcPort:9848}
+2025-03-22T20:22:35.561-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:22:35.561-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:22:35.561-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:22:35.569-0700	INFO	util/common.go:96	Local IP:172.26.100.19
+2025-03-22T20:22:35.681-0700	INFO	rpc/rpc_client.go:337	config-0-545d7abe-da18-4365-9b11-3de24fc20a8b success to connect to server {serverIp:127.0.0.1 serverPort:8848 serverGrpcPort:9848} on start up, connectionId=1742700155576_172.17.0.1_52136
+2025-03-22T20:22:35.702-0700	WARN	cache/disk_cache.go:155	read cache file Config Encrypted Data Key failed. cause file doesn't exist, file path: /mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/config/encrypted-data-key/config-usercenter@@DEFAULT_GROUP@@dev.: file not exist
+2025-03-22T20:22:35.741-0700	ERROR	cache/disk_cache.go:75	read cacheDir:/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/naming/dev failed!err:open /mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/naming/dev: no such file or directory
+2025-03-22T20:22:35.744-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:22:35.744-0700	INFO	naming_http/push_receiver.go:89	udp server start, port: 55583
+2025-03-22T20:22:35.744-0700	INFO	rpc/rpc_client.go:157	init rpc client for name %!(EXTRA string=33c2def9-31eb-4e61-991d-263b98e6d025)
+2025-03-22T20:22:35.744-0700	INFO	rpc/rpc_client.go:166	get app conn labels from client config map[] 
+2025-03-22T20:22:35.744-0700	INFO	rpc/rpc_client.go:168	get app conn labels from env map[] 
+2025-03-22T20:22:35.744-0700	INFO	rpc/rpc_client.go:171	final app conn labels : map[] 
+2025-03-22T20:22:35.745-0700	INFO	rpc/rpc_client.go:327	[RpcClient.Start] 33c2def9-31eb-4e61-991d-263b98e6d025 try to connect to server on start up, server: {serverIp:127.0.0.1 serverPort:8848 serverGrpcPort:9848}
+2025-03-22T20:22:35.745-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:22:35.745-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:22:35.745-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:22:35.852-0700	INFO	rpc/rpc_client.go:337	33c2def9-31eb-4e61-991d-263b98e6d025 success to connect to server {serverIp:127.0.0.1 serverPort:8848 serverGrpcPort:9848} on start up, connectionId=1742700155749_172.17.0.1_52162
+2025-03-22T20:22:35.853-0700	INFO	naming_grpc/naming_grpc_proxy.go:95	register instance namespaceId:<dev>,serviceName:<user_center.service> with instance:<{"instanceId":"","ip":"127.0.0.1","port":8888,"weight":1,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"","serviceName":"","metadata":{},"instanceHeartBeatInterval":0,"ipDeleteTimeout":0,"instanceHeartBeatTimeOut":0}>
+2025-03-22T20:22:40.559-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:22:40.746-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:22:45.564-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:22:45.747-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:22:50.566-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:22:50.747-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:22:55.493-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:22:55.673-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:00.497-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:00.674-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:05.499-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:05.675-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:10.504-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:10.675-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:15.506-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:15.676-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:20.511-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:20.677-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:25.402-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:25.569-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:30.406-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:30.570-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:49.843-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:49.853-0700	WARN	cache/disk_cache.go:193	read Config Content failed. cause file doesn't exist, file path: /mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/config/config-usercenter@@DEFAULT_GROUP@@dev_failover.
+2025-03-22T20:23:49.853-0700	INFO	rpc/rpc_client.go:157	init rpc client for name %!(EXTRA string=config-0-cfbe40ee-6a68-4004-ad3c-5305ba81a433)
+2025-03-22T20:23:49.853-0700	INFO	rpc/rpc_client.go:166	get app conn labels from client config map[] 
+2025-03-22T20:23:49.853-0700	INFO	rpc/rpc_client.go:168	get app conn labels from env map[] 
+2025-03-22T20:23:49.853-0700	INFO	rpc/rpc_client.go:171	final app conn labels : map[] 
+2025-03-22T20:23:49.854-0700	INFO	rpc/rpc_client.go:327	[RpcClient.Start] config-0-cfbe40ee-6a68-4004-ad3c-5305ba81a433 try to connect to server on start up, server: {serverIp:127.0.0.1 serverPort:8849 serverGrpcPort:9849}
+2025-03-22T20:23:49.855-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:49.855-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:49.855-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:49.868-0700	INFO	util/common.go:96	Local IP:172.26.100.19
+2025-03-22T20:23:49.876-0700	WARN	rpc/rpc_client.go:329	[RpcClient.Start] config-0-cfbe40ee-6a68-4004-ad3c-5305ba81a433 fail to connect to server on start up, error message=server check request failed , err:rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:9849: connect: connection refused", start up retry times left=2
+2025-03-22T20:23:49.876-0700	INFO	rpc/rpc_client.go:327	[RpcClient.Start] config-0-cfbe40ee-6a68-4004-ad3c-5305ba81a433 try to connect to server on start up, server: {serverIp:127.0.0.1 serverPort:8849 serverGrpcPort:9849}
+2025-03-22T20:23:49.876-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:49.876-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:49.877-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:49.877-0700	WARN	rpc/rpc_client.go:329	[RpcClient.Start] config-0-cfbe40ee-6a68-4004-ad3c-5305ba81a433 fail to connect to server on start up, error message=server check request failed , err:rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:9849: connect: connection refused", start up retry times left=1
+2025-03-22T20:23:49.877-0700	INFO	rpc/rpc_client.go:327	[RpcClient.Start] config-0-cfbe40ee-6a68-4004-ad3c-5305ba81a433 try to connect to server on start up, server: {serverIp:127.0.0.1 serverPort:8849 serverGrpcPort:9849}
+2025-03-22T20:23:49.877-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:49.877-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:49.878-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:49.878-0700	WARN	rpc/rpc_client.go:329	[RpcClient.Start] config-0-cfbe40ee-6a68-4004-ad3c-5305ba81a433 fail to connect to server on start up, error message=server check request failed , err:rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:9849: connect: connection refused", start up retry times left=0
+2025-03-22T20:23:49.878-0700	INFO	rpc/rpc_client.go:426	config-0-cfbe40ee-6a68-4004-ad3c-5305ba81a433 try to re connect to a new server, server is not appointed, will choose a random server.
+2025-03-22T20:23:49.878-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:49.878-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:49.879-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:49.878-0700	ERROR	rpc/rpc_client.go:629	Send request fail, request=ConfigQueryRequest, body={"requestId":"","group":"DEFAULT_GROUP","dataId":"config-usercenter","tenant":"dev","module":"config","tag":""}, retryTimes=0, error=client not connected, current status:STARTING
+github.com/nacos-group/nacos-sdk-go/v2/common/remote/rpc.(*RpcClient).Request
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/common/remote/rpc/rpc_client.go:591
+github.com/nacos-group/nacos-sdk-go/v2/clients/config_client.(*ConfigProxy).requestProxy
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/config_client/config_proxy.go:59
+github.com/nacos-group/nacos-sdk-go/v2/clients/config_client.(*ConfigProxy).queryConfig
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/config_client/config_proxy.go:111
+github.com/nacos-group/nacos-sdk-go/v2/clients/config_client.(*ConfigClient).getConfigInner
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/config_client/config_client.go:192
+github.com/nacos-group/nacos-sdk-go/v2/clients/config_client.(*ConfigClient).GetConfig
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/config_client/config_client.go:160
+github.com/dashfun_web3/usercenter/internal/conf.loadRemoteConfig
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/internal/conf/config.go:55
+github.com/dashfun_web3/usercenter/internal/conf.LoadConfig
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/internal/conf/config.go:98
+main.main
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/main.go:139
+runtime.main
+	/home/dministrator/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.23.3.linux-amd64/src/runtime/proc.go:272
+runtime.goexit
+	/home/dministrator/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.23.3.linux-amd64/src/runtime/asm_amd64.s:1700
+2025-03-22T20:23:49.879-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:49.879-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:49.879-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:49.880-0700	WARN	rpc/rpc_client.go:457	config-0-cfbe40ee-6a68-4004-ad3c-5305ba81a433 fail to connect server, after trying 1 times, last try server is {serverIp:127.0.0.1 serverPort:8849 serverGrpcPort:9849}, error=server check request failed , err:rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:9849: connect: connection refused"
+2025-03-22T20:23:49.980-0700	ERROR	rpc/rpc_client.go:629	Send request fail, request=ConfigQueryRequest, body={"requestId":"","group":"DEFAULT_GROUP","dataId":"config-usercenter","tenant":"dev","module":"config","tag":""}, retryTimes=1, error=client not connected, current status:STARTING
+github.com/nacos-group/nacos-sdk-go/v2/common/remote/rpc.(*RpcClient).Request
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/common/remote/rpc/rpc_client.go:591
+github.com/nacos-group/nacos-sdk-go/v2/clients/config_client.(*ConfigProxy).requestProxy
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/config_client/config_proxy.go:59
+github.com/nacos-group/nacos-sdk-go/v2/clients/config_client.(*ConfigProxy).queryConfig
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/config_client/config_proxy.go:111
+github.com/nacos-group/nacos-sdk-go/v2/clients/config_client.(*ConfigClient).getConfigInner
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/config_client/config_client.go:192
+github.com/nacos-group/nacos-sdk-go/v2/clients/config_client.(*ConfigClient).GetConfig
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/config_client/config_client.go:160
+github.com/dashfun_web3/usercenter/internal/conf.loadRemoteConfig
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/internal/conf/config.go:55
+github.com/dashfun_web3/usercenter/internal/conf.LoadConfig
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/internal/conf/config.go:98
+main.main
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/main.go:139
+runtime.main
+	/home/dministrator/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.23.3.linux-amd64/src/runtime/proc.go:272
+runtime.goexit
+	/home/dministrator/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.23.3.linux-amd64/src/runtime/asm_amd64.s:1700
+2025-03-22T20:23:49.981-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:49.981-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:49.981-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:49.981-0700	WARN	rpc/rpc_client.go:457	config-0-cfbe40ee-6a68-4004-ad3c-5305ba81a433 fail to connect server, after trying 2 times, last try server is {serverIp:127.0.0.1 serverPort:8849 serverGrpcPort:9849}, error=server check request failed , err:rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:9849: connect: connection refused"
+2025-03-22T20:23:50.081-0700	ERROR	rpc/rpc_client.go:629	Send request fail, request=ConfigQueryRequest, body={"requestId":"","group":"DEFAULT_GROUP","dataId":"config-usercenter","tenant":"dev","module":"config","tag":""}, retryTimes=2, error=client not connected, current status:STARTING
+github.com/nacos-group/nacos-sdk-go/v2/common/remote/rpc.(*RpcClient).Request
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/common/remote/rpc/rpc_client.go:591
+github.com/nacos-group/nacos-sdk-go/v2/clients/config_client.(*ConfigProxy).requestProxy
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/config_client/config_proxy.go:59
+github.com/nacos-group/nacos-sdk-go/v2/clients/config_client.(*ConfigProxy).queryConfig
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/config_client/config_proxy.go:111
+github.com/nacos-group/nacos-sdk-go/v2/clients/config_client.(*ConfigClient).getConfigInner
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/config_client/config_client.go:192
+github.com/nacos-group/nacos-sdk-go/v2/clients/config_client.(*ConfigClient).GetConfig
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/config_client/config_client.go:160
+github.com/dashfun_web3/usercenter/internal/conf.loadRemoteConfig
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/internal/conf/config.go:55
+github.com/dashfun_web3/usercenter/internal/conf.LoadConfig
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/internal/conf/config.go:98
+main.main
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/main.go:139
+runtime.main
+	/home/dministrator/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.23.3.linux-amd64/src/runtime/proc.go:272
+runtime.goexit
+	/home/dministrator/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.23.3.linux-amd64/src/runtime/asm_amd64.s:1700
+2025-03-22T20:23:50.181-0700	ERROR	config_client/config_client.go:195	get config from server error:client not connected, current status:STARTING, dataId=config-usercenter, group=DEFAULT_GROUP, namespaceId=dev
+2025-03-22T20:23:50.182-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:50.183-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:50.183-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:50.183-0700	WARN	rpc/rpc_client.go:457	config-0-cfbe40ee-6a68-4004-ad3c-5305ba81a433 fail to connect server, after trying 3 times, last try server is {serverIp:127.0.0.1 serverPort:8849 serverGrpcPort:9849}, error=server check request failed , err:rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:9849: connect: connection refused"
+2025-03-22T20:23:50.189-0700	WARN	cache/disk_cache.go:155	read cache file Config Encrypted Data Key failed. cause file doesn't exist, file path: /mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/config/encrypted-data-key/config-usercenter@@DEFAULT_GROUP@@dev.: file not exist
+2025-03-22T20:23:50.224-0700	ERROR	cache/disk_cache.go:75	read cacheDir:/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/naming/dev failed!err:open /mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/naming/dev: no such file or directory
+2025-03-22T20:23:50.224-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:23:50.225-0700	INFO	naming_http/push_receiver.go:89	udp server start, port: 55346
+2025-03-22T20:23:50.225-0700	INFO	rpc/rpc_client.go:157	init rpc client for name %!(EXTRA string=1e4c4974-0c71-4152-a6c8-c970e6568c11)
+2025-03-22T20:23:50.225-0700	INFO	rpc/rpc_client.go:166	get app conn labels from client config map[] 
+2025-03-22T20:23:50.225-0700	INFO	rpc/rpc_client.go:168	get app conn labels from env map[] 
+2025-03-22T20:23:50.225-0700	INFO	rpc/rpc_client.go:171	final app conn labels : map[] 
+2025-03-22T20:23:50.225-0700	INFO	rpc/rpc_client.go:327	[RpcClient.Start] 1e4c4974-0c71-4152-a6c8-c970e6568c11 try to connect to server on start up, server: {serverIp:127.0.0.1 serverPort:8849 serverGrpcPort:9849}
+2025-03-22T20:23:50.225-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:50.225-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:50.226-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:50.227-0700	WARN	rpc/rpc_client.go:329	[RpcClient.Start] 1e4c4974-0c71-4152-a6c8-c970e6568c11 fail to connect to server on start up, error message=server check request failed , err:rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:9849: connect: connection refused", start up retry times left=2
+2025-03-22T20:23:50.227-0700	INFO	rpc/rpc_client.go:327	[RpcClient.Start] 1e4c4974-0c71-4152-a6c8-c970e6568c11 try to connect to server on start up, server: {serverIp:127.0.0.1 serverPort:8849 serverGrpcPort:9849}
+2025-03-22T20:23:50.227-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:50.227-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:50.227-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:50.228-0700	WARN	rpc/rpc_client.go:329	[RpcClient.Start] 1e4c4974-0c71-4152-a6c8-c970e6568c11 fail to connect to server on start up, error message=server check request failed , err:rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:9849: connect: connection refused", start up retry times left=1
+2025-03-22T20:23:50.228-0700	INFO	rpc/rpc_client.go:327	[RpcClient.Start] 1e4c4974-0c71-4152-a6c8-c970e6568c11 try to connect to server on start up, server: {serverIp:127.0.0.1 serverPort:8849 serverGrpcPort:9849}
+2025-03-22T20:23:50.228-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:50.228-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:50.228-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:50.229-0700	WARN	rpc/rpc_client.go:329	[RpcClient.Start] 1e4c4974-0c71-4152-a6c8-c970e6568c11 fail to connect to server on start up, error message=server check request failed , err:rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:9849: connect: connection refused", start up retry times left=0
+2025-03-22T20:23:50.229-0700	INFO	naming_grpc/naming_grpc_proxy.go:95	register instance namespaceId:<dev>,serviceName:<user_center.service> with instance:<{"instanceId":"","ip":"127.0.0.1","port":8888,"weight":1,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"","serviceName":"","metadata":{},"instanceHeartBeatInterval":0,"ipDeleteTimeout":0,"instanceHeartBeatTimeOut":0}>
+2025-03-22T20:23:50.229-0700	ERROR	rpc/rpc_client.go:629	Send request fail, request=InstanceRequest, body={"requestId":"","namespace":"dev","serviceName":"user_center.service","groupName":"DEFAULT_GROUP","module":"naming","type":"registerInstance","instance":{"instanceId":"","ip":"127.0.0.1","port":8888,"weight":1,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"","serviceName":"","metadata":{},"instanceHeartBeatInterval":0,"ipDeleteTimeout":0,"instanceHeartBeatTimeOut":0}}, retryTimes=0, error=client not connected, current status:STARTING
+github.com/nacos-group/nacos-sdk-go/v2/common/remote/rpc.(*RpcClient).Request
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/common/remote/rpc/rpc_client.go:591
+github.com/nacos-group/nacos-sdk-go/v2/clients/naming_client/naming_grpc.(*NamingGrpcProxy).requestToServer
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/naming_client/naming_grpc/naming_grpc_proxy.go:88
+github.com/nacos-group/nacos-sdk-go/v2/clients/naming_client/naming_grpc.(*NamingGrpcProxy).RegisterInstance
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/naming_client/naming_grpc/naming_grpc_proxy.go:99
+github.com/nacos-group/nacos-sdk-go/v2/clients/naming_client.(*NamingProxyDelegate).RegisterInstance
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/naming_client/naming_proxy_delegate.go:86
+github.com/nacos-group/nacos-sdk-go/v2/clients/naming_client.(*NamingClient).RegisterInstance
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/naming_client/naming_client.go:115
+main.(*App).registerToNacos
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/main.go:69
+main.(*App).Run
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/main.go:30
+main.main
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/main.go:157
+runtime.main
+	/home/dministrator/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.23.3.linux-amd64/src/runtime/proc.go:272
+runtime.goexit
+	/home/dministrator/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.23.3.linux-amd64/src/runtime/asm_amd64.s:1700
+2025-03-22T20:23:50.229-0700	INFO	rpc/rpc_client.go:426	1e4c4974-0c71-4152-a6c8-c970e6568c11 try to re connect to a new server, server is not appointed, will choose a random server.
+2025-03-22T20:23:50.229-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:50.229-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:50.230-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:50.230-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:50.230-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:50.230-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:50.231-0700	WARN	rpc/rpc_client.go:457	1e4c4974-0c71-4152-a6c8-c970e6568c11 fail to connect server, after trying 1 times, last try server is {serverIp:127.0.0.1 serverPort:8849 serverGrpcPort:9849}, error=server check request failed , err:rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:9849: connect: connection refused"
+2025-03-22T20:23:50.330-0700	ERROR	rpc/rpc_client.go:629	Send request fail, request=InstanceRequest, body={"requestId":"","namespace":"dev","serviceName":"user_center.service","groupName":"DEFAULT_GROUP","module":"naming","type":"registerInstance","instance":{"instanceId":"","ip":"127.0.0.1","port":8888,"weight":1,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"","serviceName":"","metadata":{},"instanceHeartBeatInterval":0,"ipDeleteTimeout":0,"instanceHeartBeatTimeOut":0}}, retryTimes=1, error=client not connected, current status:STARTING
+github.com/nacos-group/nacos-sdk-go/v2/common/remote/rpc.(*RpcClient).Request
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/common/remote/rpc/rpc_client.go:591
+github.com/nacos-group/nacos-sdk-go/v2/clients/naming_client/naming_grpc.(*NamingGrpcProxy).requestToServer
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/naming_client/naming_grpc/naming_grpc_proxy.go:88
+github.com/nacos-group/nacos-sdk-go/v2/clients/naming_client/naming_grpc.(*NamingGrpcProxy).RegisterInstance
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/naming_client/naming_grpc/naming_grpc_proxy.go:99
+github.com/nacos-group/nacos-sdk-go/v2/clients/naming_client.(*NamingProxyDelegate).RegisterInstance
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/naming_client/naming_proxy_delegate.go:86
+github.com/nacos-group/nacos-sdk-go/v2/clients/naming_client.(*NamingClient).RegisterInstance
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/naming_client/naming_client.go:115
+main.(*App).registerToNacos
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/main.go:69
+main.(*App).Run
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/main.go:30
+main.main
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/main.go:157
+runtime.main
+	/home/dministrator/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.23.3.linux-amd64/src/runtime/proc.go:272
+runtime.goexit
+	/home/dministrator/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.23.3.linux-amd64/src/runtime/asm_amd64.s:1700
+2025-03-22T20:23:50.331-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:50.331-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:50.331-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:50.333-0700	WARN	rpc/rpc_client.go:457	1e4c4974-0c71-4152-a6c8-c970e6568c11 fail to connect server, after trying 2 times, last try server is {serverIp:127.0.0.1 serverPort:8849 serverGrpcPort:9849}, error=server check request failed , err:rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:9849: connect: connection refused"
+2025-03-22T20:23:50.431-0700	ERROR	rpc/rpc_client.go:629	Send request fail, request=InstanceRequest, body={"requestId":"","namespace":"dev","serviceName":"user_center.service","groupName":"DEFAULT_GROUP","module":"naming","type":"registerInstance","instance":{"instanceId":"","ip":"127.0.0.1","port":8888,"weight":1,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"","serviceName":"","metadata":{},"instanceHeartBeatInterval":0,"ipDeleteTimeout":0,"instanceHeartBeatTimeOut":0}}, retryTimes=2, error=client not connected, current status:STARTING
+github.com/nacos-group/nacos-sdk-go/v2/common/remote/rpc.(*RpcClient).Request
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/common/remote/rpc/rpc_client.go:591
+github.com/nacos-group/nacos-sdk-go/v2/clients/naming_client/naming_grpc.(*NamingGrpcProxy).requestToServer
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/naming_client/naming_grpc/naming_grpc_proxy.go:88
+github.com/nacos-group/nacos-sdk-go/v2/clients/naming_client/naming_grpc.(*NamingGrpcProxy).RegisterInstance
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/naming_client/naming_grpc/naming_grpc_proxy.go:99
+github.com/nacos-group/nacos-sdk-go/v2/clients/naming_client.(*NamingProxyDelegate).RegisterInstance
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/naming_client/naming_proxy_delegate.go:86
+github.com/nacos-group/nacos-sdk-go/v2/clients/naming_client.(*NamingClient).RegisterInstance
+	/home/dministrator/go/pkg/mod/github.com/nacos-group/nacos-sdk-go/v2@v2.2.9/clients/naming_client/naming_client.go:115
+main.(*App).registerToNacos
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/main.go:69
+main.(*App).Run
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/main.go:30
+main.main
+	/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/main.go:157
+runtime.main
+	/home/dministrator/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.23.3.linux-amd64/src/runtime/proc.go:272
+runtime.goexit
+	/home/dministrator/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.23.3.linux-amd64/src/runtime/asm_amd64.s:1700
+2025-03-22T20:23:50.484-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:23:50.484-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:23:50.484-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:23:50.485-0700	WARN	rpc/rpc_client.go:457	config-0-cfbe40ee-6a68-4004-ad3c-5305ba81a433 fail to connect server, after trying 4 times, last try server is {serverIp:127.0.0.1 serverPort:8849 serverGrpcPort:9849}, error=server check request failed , err:rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:9849: connect: connection refused"
+2025-03-22T20:30:55.854-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:30:55.862-0700	WARN	cache/disk_cache.go:193	read Config Content failed. cause file doesn't exist, file path: /mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/config/config-usercenter@@DEFAULT_GROUP@@dev_failover.
+2025-03-22T20:30:55.862-0700	INFO	rpc/rpc_client.go:157	init rpc client for name %!(EXTRA string=config-0-a0cd7213-afec-4aa4-9884-6f27a78480f8)
+2025-03-22T20:30:55.862-0700	INFO	rpc/rpc_client.go:166	get app conn labels from client config map[] 
+2025-03-22T20:30:55.862-0700	INFO	rpc/rpc_client.go:168	get app conn labels from env map[] 
+2025-03-22T20:30:55.862-0700	INFO	rpc/rpc_client.go:171	final app conn labels : map[] 
+2025-03-22T20:30:55.863-0700	INFO	rpc/rpc_client.go:327	[RpcClient.Start] config-0-a0cd7213-afec-4aa4-9884-6f27a78480f8 try to connect to server on start up, server: {serverIp:127.0.0.1 serverPort:8848 serverGrpcPort:9848}
+2025-03-22T20:30:55.864-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:30:55.864-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:30:55.864-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:30:55.870-0700	INFO	util/common.go:96	Local IP:172.26.100.19
+2025-03-22T20:30:55.980-0700	INFO	rpc/rpc_client.go:337	config-0-a0cd7213-afec-4aa4-9884-6f27a78480f8 success to connect to server {serverIp:127.0.0.1 serverPort:8848 serverGrpcPort:9848} on start up, connectionId=1742700655877_172.17.0.1_34582
+2025-03-22T20:30:55.996-0700	WARN	cache/disk_cache.go:155	read cache file Config Encrypted Data Key failed. cause file doesn't exist, file path: /mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/config/encrypted-data-key/config-usercenter@@DEFAULT_GROUP@@dev.: file not exist
+2025-03-22T20:30:56.034-0700	ERROR	cache/disk_cache.go:75	read cacheDir:/mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/naming/dev failed!err:open /mnt/d/Projects/DashFunPlatform/dashfun_platform/usercenter/build/cache/naming/dev: no such file or directory
+2025-03-22T20:30:56.035-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:30:56.035-0700	INFO	naming_http/push_receiver.go:89	udp server start, port: 55934
+2025-03-22T20:30:56.036-0700	INFO	rpc/rpc_client.go:157	init rpc client for name %!(EXTRA string=72633ecb-c1ed-4925-b55e-21f1183394d9)
+2025-03-22T20:30:56.036-0700	INFO	rpc/rpc_client.go:166	get app conn labels from client config map[] 
+2025-03-22T20:30:56.036-0700	INFO	rpc/rpc_client.go:168	get app conn labels from env map[] 
+2025-03-22T20:30:56.036-0700	INFO	rpc/rpc_client.go:171	final app conn labels : map[] 
+2025-03-22T20:30:56.036-0700	INFO	rpc/rpc_client.go:327	[RpcClient.Start] 72633ecb-c1ed-4925-b55e-21f1183394d9 try to connect to server on start up, server: {serverIp:127.0.0.1 serverPort:8848 serverGrpcPort:9848}
+2025-03-22T20:30:56.036-0700	INFO	rpc/grpc_client.go:175	check tls config %!(EXTRA *constant.TLSConfig=&{false false false    })
+2025-03-22T20:30:56.036-0700	INFO	rpc/grpc_client.go:180	try to get tls config from env
+2025-03-22T20:30:56.037-0700	INFO	rpc/grpc_client.go:189	 tls config from env is not enable
+2025-03-22T20:30:56.142-0700	INFO	rpc/rpc_client.go:337	72633ecb-c1ed-4925-b55e-21f1183394d9 success to connect to server {serverIp:127.0.0.1 serverPort:8848 serverGrpcPort:9848} on start up, connectionId=1742700656040_172.17.0.1_34602
+2025-03-22T20:30:56.142-0700	INFO	naming_grpc/naming_grpc_proxy.go:95	register instance namespaceId:<dev>,serviceName:<user_center.service> with instance:<{"instanceId":"","ip":"127.0.0.1","port":8889,"weight":1,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"","serviceName":"","metadata":{},"instanceHeartBeatInterval":0,"ipDeleteTimeout":0,"instanceHeartBeatTimeOut":0}>
+2025-03-22T20:30:56.142-0700	INFO	rpc/rpc_client.go:486	72633ecb-c1ed-4925-b55e-21f1183394d9 notify connected event to listeners , connectionId=1742700656040_172.17.0.1_34602
+2025-03-22T20:30:56.145-0700	INFO	naming_grpc/naming_grpc_proxy.go:95	register instance namespaceId:<dev>,serviceName:<user_center.service> with instance:<{"instanceId":"","ip":"127.0.0.1","port":8889,"weight":1,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"","serviceName":"","metadata":{},"instanceHeartBeatInterval":0,"ipDeleteTimeout":0,"instanceHeartBeatTimeOut":0}>
+2025-03-22T20:31:00.865-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:01.036-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:05.869-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:06.037-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:10.872-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:11.037-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:15.873-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:16.038-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:20.877-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:21.041-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:25.773-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:25.936-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:30.777-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:30.937-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:35.778-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:35.938-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:40.783-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:40.939-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:45.785-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:45.939-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:50.787-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider
+2025-03-22T20:31:50.940-0700	ERROR	security/security_proxy.go:117	login in err:no matched provider

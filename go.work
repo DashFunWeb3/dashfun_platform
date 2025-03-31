@@ -1,0 +1,9 @@
+go 1.23.3
+
+use (
+	./api_proto
+	./gamecenter
+	./usercenter
+	./common
+	./common_data
+)

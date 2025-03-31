@@ -1,0 +1,25 @@
+package apperrors
+
+import "github.com/pkg/errors"
+
+var (
+	ErrUserNotFound               = newError("user not found")
+	ErrUserSessionNotExist        = newError("user not online")
+	ErrUserGameSaveDataNotExisted = newError("User Game Save Data Not Existed")
+	ErrRechargeOrderNotFound      = newError("order not found")
+	ErrRechargeOrderStatus        = newError("order status error")
+	ErrRechargeOrderCantCancel    = newError("you can't cancel this order")
+	ErrUserPhotoNotExist          = newError("user photo not exist")
+	ErrPaymentNotEnoughBalance    = newError("not enough balance")
+
+	ErrUnknownChannel      = newError("unknown channel")
+	ErrChannelInfoNotFound = newError("channel info not found")
+
+	ErrChannelNotLogin = newError("channel not login")
+
+	ErrAuthMetadataNotFound = newError("metadata not found")
+)
+
+func newError(msg string) error {
+	return errors.New(msg)
+}
