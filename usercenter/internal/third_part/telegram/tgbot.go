@@ -20,7 +20,7 @@ type TGBot struct {
 func Get() *TGBot {
 	once.Do(func() {
 		opts := []bot.Option{
-			bot.WithDefaultHandler(defaultHandler),
+			//bot.WithDefaultHandler(defaultHandler),
 		}
 
 		botToken := conf.RC().TelegramCfg.Token
@@ -35,9 +35,7 @@ func Get() *TGBot {
 		inst = &TGBot{
 			bot: b,
 		}
-
-		go b.Start(context.Background())
-
+		//go b.Start(context.Background())
 	})
 	return inst
 }

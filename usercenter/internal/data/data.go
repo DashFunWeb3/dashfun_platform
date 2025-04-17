@@ -27,6 +27,17 @@ type UserSession struct {
 	LoginInfoLock sync.RWMutex
 }
 
+func (s *UserSession) GetLoginInfoByFrom(from common_data.DashFunUserFrom) *LoginInfo {
+	s.LoginInfoLock.RLock()
+	defer s.LoginInfoLock.RUnlock()
+	for _, v := range s.LoginInfo {
+		if v.ChannelInfo.GetFrom() == from {
+			return v
+		}
+	}
+	return nil
+}
+
 func (s *UserSession) GetLoginInfo(channelId string) *LoginInfo {
 	s.LoginInfoLock.RLock()
 	defer s.LoginInfoLock.RUnlock()
@@ -45,8 +56,8 @@ func (s *UserSession) UpdateLoginInfo(channelInfo ChannelInfo) {
 	s.LoginInfo[channelInfo.GetChannelId()] = loginInfo
 }
 
-func (s *UserSession) UpdateHeartbeat(channelInfo ChannelInfo) error {
-	loginInfo := s.GetLoginInfo(channelInfo.GetChannelId())
+func (s *UserSession) UpdateHeartbeat(channelId string) error {
+	loginInfo := s.GetLoginInfo(channelId)
 	if loginInfo == nil {
 		return apperrors.ErrChannelNotLogin
 	}
@@ -65,8 +76,21 @@ func (s *UserSession) RemoveLoginInfo(channelInfo ChannelInfo) bool {
 	return true
 }
 
+// RemoveTimeoutLoginInfo 删除超时的登录信息
+// return true表示所有的登录信息都被删除了
+func (s *UserSession) RemoveTimeoutLoginInfo(timeout time.Duration) bool {
+	s.LoginInfoLock.Lock()
+	defer s.LoginInfoLock.Unlock()
+	for k, v := range s.LoginInfo {
+		if v.HeartbeatTime+int64(timeout.Seconds()) < time.Now().Unix() {
+			delete(s.LoginInfo, k)
+		}
+	}
+	return len(s.LoginInfo) == 0
+}
+
 type LoginInfo struct {
 	ChannelInfo   ChannelInfo // 渠道信息
 	LoginTime     int64
-	HeartbeatTime int64
+	HeartbeatTime int64 //Unix时间戳，单位秒
 }

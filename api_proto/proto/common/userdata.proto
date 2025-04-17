@@ -8,11 +8,13 @@ option go_package = "github.com/dashfun_web3/api_proto/gen/common;common";
 message DashFunUserPb {
   string userId = 1;
   string displayName = 2;
-  string username = 3;
-  int32 from = 4;
-  int64 createDate = 5;
-  int64 loginTime = 6;
-  int64 logoffTime = 7;
-  string referrerId = 8;
-  map<string, string> walletAddress = 9;
+  string channelId = 3;
+  string username = 4;
+  int32 from = 5;
+  int64 createDate = 6;
+  int64 loginTime = 7;
+  int64 logoffTime = 8;
+  string referrerId = 9;
+  map<string, string> walletAddress = 10;
+  bool newCreated = 11; //是否是新创建的用户
 }

@@ -3,7 +3,8 @@ package server
 import (
 	"context"
 	"errors"
-	pb "github.com/dashfun_web3/api_proto/gen/userservice/v1"
+	healthservice "github.com/dashfun_web3/api_proto/gen/healthservice/v1"
+	userservice "github.com/dashfun_web3/api_proto/gen/userservice/v1"
 	"github.com/dashfun_web3/common/apperrors"
 	"github.com/dashfun_web3/common_data"
 	"github.com/google/wire"
@@ -11,11 +12,12 @@ import (
 	"google.golang.org/grpc/metadata"
 )
 
-var ProviderSet = wire.NewSet(NewGRPCServer, NewUserService)
+var ProviderSet = wire.NewSet(NewGRPCServer, NewUserService, NewHealthService)
 
-func NewGRPCServer(userServer *UserService) *grpc.Server {
+func NewGRPCServer(userServer *UserService, healthServer *HealthService) *grpc.Server {
 	s := grpc.NewServer()
-	pb.RegisterUserServiceServer(s, userServer)
+	userservice.RegisterUserServiceServer(s, userServer)
+	healthservice.RegisterHealthServiceServer(s, healthServer)
 	return s
 }
 

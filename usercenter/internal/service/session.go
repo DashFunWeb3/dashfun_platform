@@ -3,6 +3,7 @@ package service
 import (
 	"github.com/dashfun_web3/common/apperrors"
 	"github.com/dashfun_web3/common/snowflake"
+	"github.com/dashfun_web3/common/tools"
 	"github.com/dashfun_web3/common_data"
 	"github.com/dashfun_web3/usercenter/internal/data"
 	"strconv"
@@ -13,6 +14,23 @@ import (
 type sessions struct {
 	sessions map[string]*data.UserSession // user id -> session
 	sync.RWMutex
+}
+
+func (s *sessions) Len() int {
+	s.RLock()
+	defer s.RUnlock()
+	return len(s.sessions)
+}
+
+func (s *sessions) clearTimeoutSessions() {
+	s.Lock()
+	defer s.Unlock()
+	for _, v := range s.sessions {
+		if v.RemoveTimeoutLoginInfo(15 * time.Minute) {
+			// 如果session没有登录信息了，则移除session
+			delete(s.sessions, v.User.Id)
+		}
+	}
 }
 
 func (s *sessions) GetSession(userId string) *data.UserSession {
@@ -48,12 +66,6 @@ func (s *sessions) RemoveSession(userId string) {
 	delete(s.sessions, userId)
 }
 
-func newSessions() *sessions {
-	return &sessions{
-		sessions: make(map[string]*data.UserSession),
-	}
-}
-
 // channelId => userId，用于通过channelId快速查找userId
 type channelIds struct {
 	sync.RWMutex
@@ -79,25 +91,36 @@ func (c *channelIds) removeChannelId(channelId string) {
 	delete(c.channelIds, channelId)
 }
 
-func newChannelIds() *channelIds {
-	return &channelIds{
-		channelIds: make(map[string]string),
-	}
-}
-
 type SessionService struct {
+	scheduler *tools.Scheduler
+
 	idGen      *snowflake.Worker
 	sessions   *sessions
 	channelIds *channelIds
 	removeLock sync.Mutex
 }
 
-func NewSessionService() *SessionService {
-	s := &SessionService{}
-	s.idGen = snowflake.Must(snowflake.GetWorker(common_data.WorkerSessionId))
-	s.sessions = newSessions()
-	s.channelIds = newChannelIds()
+func NewSessionService(scheduler *tools.Scheduler) *SessionService {
+	s := &SessionService{scheduler: scheduler}
+	s.init()
 	return s
+}
+
+func (s *SessionService) init() {
+	s.idGen = snowflake.Must(snowflake.GetWorker(common_data.WorkerSessionId))
+	s.sessions = &sessions{
+		sessions: make(map[string]*data.UserSession),
+	}
+	s.channelIds = &channelIds{
+		channelIds: make(map[string]string),
+	}
+
+	s.scheduler.Add("sessions_schedule", 1*time.Minute, s.schedule)
+
+}
+
+func (s *SessionService) schedule() {
+	s.sessions.clearTimeoutSessions()
 }
 
 func (s *SessionService) newSessionId() string {
@@ -116,42 +139,47 @@ func (s *SessionService) UpdateSession(userId string, channelInfo data.ChannelIn
 	return nil
 }
 
-func (s *SessionService) CreateSession(user *common_data.DashFunUser, channel data.ChannelInfo) *data.UserSession {
+// CreateOrUpdateSession 创建或更新session，如果session已存在，则更新登录信息
+func (s *SessionService) CreateOrUpdateSession(user *common_data.DashFunUser, channel data.ChannelInfo) *data.UserSession {
 	session := &data.UserSession{}
 	session.Id = s.newSessionId()
 	session.User = user
 	as := s.sessions.AddSession(session, channel)
-
 	s.channelIds.AddChannelId(channel.GetChannelId(), user.Id)
-
 	return as
 }
 
 // RemoveSessionChannel 移除用户的一个channel，如果用户没有其他channel，则移除整个session
 // 返回session，以及session是否被移除了
-func (s *SessionService) RemoveSessionChannel(userId string, channel data.ChannelInfo) (session *data.UserSession, sessionRemoved bool) {
-	sessionRemoved = false
-	s.channelIds.removeChannelId(channel.GetChannelId())
-	session = s.GetSession(userId)
-	if session != nil {
-		session.RemoveLoginInfo(channel)
-		if len(session.LoginInfo) == 0 {
-			sessionRemoved = true
-			s.sessions.RemoveSession(userId)
-		}
-		return
-	}
-	return
-}
+//func (s *SessionService) RemoveSessionChannel(userId string, channel data.ChannelInfo) (session *data.UserSession, sessionRemoved bool) {
+//	sessionRemoved = false
+//	s.channelIds.removeChannelId(channel.GetChannelId())
+//	session = s.GetSession(userId)
+//	if session != nil {
+//		session.RemoveLoginInfo(channel)
+//		if len(session.LoginInfo) == 0 {
+//			sessionRemoved = true
+//			s.sessions.RemoveSession(userId)
+//		}
+//		return
+//	}
+//	return
+//}
 
 func (s *SessionService) GetSession(userId string) *data.UserSession {
 	return s.sessions.GetSession(userId)
 }
 
-func (s *SessionService) GetSessionByChannelId(channelId string) *data.UserSession {
+// GetSessionByChannelId 通过channelId获取session，是否更新session
+func (s *SessionService) GetSessionByChannelId(channelId string, update bool) *data.UserSession {
 	userId, ok := s.channelIds.GetUserId(channelId)
 	if ok {
-		return s.GetSession(userId)
+		session := s.GetSession(userId)
+		if session != nil && update {
+			// 更新session的登录时间
+			session.UpdateHeartbeat(channelId)
+		}
+		return session
 	}
 	return nil
 }

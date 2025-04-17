@@ -21,9 +21,13 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	UserService_HeartBeat_FullMethodName = "/v1.UserService/HeartBeat"
-	UserService_Login_FullMethodName     = "/v1.UserService/Login"
-	UserService_GetUser_FullMethodName   = "/v1.UserService/GetUser"
+	UserService_HeartBeat_FullMethodName        = "/v1.UserService/HeartBeat"
+	UserService_Login_FullMethodName            = "/v1.UserService/Login"
+	UserService_GetUserByAuth_FullMethodName    = "/v1.UserService/GetUserByAuth"
+	UserService_GetUser_FullMethodName          = "/v1.UserService/GetUser"
+	UserService_GetUserAvatar_FullMethodName    = "/v1.UserService/GetUserAvatar"
+	UserService_UserBindWallet_FullMethodName   = "/v1.UserService/UserBindWallet"
+	UserService_GetUserChannelId_FullMethodName = "/v1.UserService/GetUserChannelId"
 )
 
 // UserServiceClient is the client API for UserService service.
@@ -34,8 +38,13 @@ type UserServiceClient interface {
 	HeartBeat(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// 登录请求，referrerId为推荐人ID，验证信息在metadata里
 	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*LoginResponse, error)
+	// 根据当前验证信息，获取用户信息, 用户验证信息在metadata里
+	GetUserByAuth(ctx context.Context, in *GetUserByAuthRequest, opts ...grpc.CallOption) (*common.DashFunUserPb, error)
 	// 获取用户信息，服务器调用，不需要验证
 	GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*common.DashFunUserPb, error)
+	GetUserAvatar(ctx context.Context, in *GetUserAvatarRequest, opts ...grpc.CallOption) (*GetUserAvatarResponse, error)
+	UserBindWallet(ctx context.Context, in *UserBindWalletRequest, opts ...grpc.CallOption) (*UserBindWalletResponse, error)
+	GetUserChannelId(ctx context.Context, in *GetUserChannelIdRequest, opts ...grpc.CallOption) (*GetUserChannelIdResponse, error)
 }
 
 type userServiceClient struct {
@@ -66,10 +75,50 @@ func (c *userServiceClient) Login(ctx context.Context, in *LoginRequest, opts ..
 	return out, nil
 }
 
+func (c *userServiceClient) GetUserByAuth(ctx context.Context, in *GetUserByAuthRequest, opts ...grpc.CallOption) (*common.DashFunUserPb, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(common.DashFunUserPb)
+	err := c.cc.Invoke(ctx, UserService_GetUserByAuth_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *userServiceClient) GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*common.DashFunUserPb, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(common.DashFunUserPb)
 	err := c.cc.Invoke(ctx, UserService_GetUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) GetUserAvatar(ctx context.Context, in *GetUserAvatarRequest, opts ...grpc.CallOption) (*GetUserAvatarResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserAvatarResponse)
+	err := c.cc.Invoke(ctx, UserService_GetUserAvatar_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) UserBindWallet(ctx context.Context, in *UserBindWalletRequest, opts ...grpc.CallOption) (*UserBindWalletResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserBindWalletResponse)
+	err := c.cc.Invoke(ctx, UserService_UserBindWallet_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) GetUserChannelId(ctx context.Context, in *GetUserChannelIdRequest, opts ...grpc.CallOption) (*GetUserChannelIdResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserChannelIdResponse)
+	err := c.cc.Invoke(ctx, UserService_GetUserChannelId_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -84,8 +133,13 @@ type UserServiceServer interface {
 	HeartBeat(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
 	// 登录请求，referrerId为推荐人ID，验证信息在metadata里
 	Login(context.Context, *LoginRequest) (*LoginResponse, error)
+	// 根据当前验证信息，获取用户信息, 用户验证信息在metadata里
+	GetUserByAuth(context.Context, *GetUserByAuthRequest) (*common.DashFunUserPb, error)
 	// 获取用户信息，服务器调用，不需要验证
 	GetUser(context.Context, *GetUserRequest) (*common.DashFunUserPb, error)
+	GetUserAvatar(context.Context, *GetUserAvatarRequest) (*GetUserAvatarResponse, error)
+	UserBindWallet(context.Context, *UserBindWalletRequest) (*UserBindWalletResponse, error)
+	GetUserChannelId(context.Context, *GetUserChannelIdRequest) (*GetUserChannelIdResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
 
@@ -102,8 +156,20 @@ func (UnimplementedUserServiceServer) HeartBeat(context.Context, *emptypb.Empty)
 func (UnimplementedUserServiceServer) Login(context.Context, *LoginRequest) (*LoginResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Login not implemented")
 }
+func (UnimplementedUserServiceServer) GetUserByAuth(context.Context, *GetUserByAuthRequest) (*common.DashFunUserPb, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserByAuth not implemented")
+}
 func (UnimplementedUserServiceServer) GetUser(context.Context, *GetUserRequest) (*common.DashFunUserPb, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUser not implemented")
+}
+func (UnimplementedUserServiceServer) GetUserAvatar(context.Context, *GetUserAvatarRequest) (*GetUserAvatarResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserAvatar not implemented")
+}
+func (UnimplementedUserServiceServer) UserBindWallet(context.Context, *UserBindWalletRequest) (*UserBindWalletResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UserBindWallet not implemented")
+}
+func (UnimplementedUserServiceServer) GetUserChannelId(context.Context, *GetUserChannelIdRequest) (*GetUserChannelIdResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserChannelId not implemented")
 }
 func (UnimplementedUserServiceServer) mustEmbedUnimplementedUserServiceServer() {}
 func (UnimplementedUserServiceServer) testEmbeddedByValue()                     {}
@@ -162,6 +228,24 @@ func _UserService_Login_Handler(srv interface{}, ctx context.Context, dec func(i
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserService_GetUserByAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserByAuthRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetUserByAuth(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetUserByAuth_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetUserByAuth(ctx, req.(*GetUserByAuthRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _UserService_GetUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetUserRequest)
 	if err := dec(in); err != nil {
@@ -176,6 +260,60 @@ func _UserService_GetUser_Handler(srv interface{}, ctx context.Context, dec func
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(UserServiceServer).GetUser(ctx, req.(*GetUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_GetUserAvatar_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserAvatarRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetUserAvatar(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetUserAvatar_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetUserAvatar(ctx, req.(*GetUserAvatarRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_UserBindWallet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserBindWalletRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).UserBindWallet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_UserBindWallet_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).UserBindWallet(ctx, req.(*UserBindWalletRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_GetUserChannelId_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserChannelIdRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetUserChannelId(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetUserChannelId_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetUserChannelId(ctx, req.(*GetUserChannelIdRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -196,8 +334,24 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _UserService_Login_Handler,
 		},
 		{
+			MethodName: "GetUserByAuth",
+			Handler:    _UserService_GetUserByAuth_Handler,
+		},
+		{
 			MethodName: "GetUser",
 			Handler:    _UserService_GetUser_Handler,
+		},
+		{
+			MethodName: "GetUserAvatar",
+			Handler:    _UserService_GetUserAvatar_Handler,
+		},
+		{
+			MethodName: "UserBindWallet",
+			Handler:    _UserService_UserBindWallet_Handler,
+		},
+		{
+			MethodName: "GetUserChannelId",
+			Handler:    _UserService_GetUserChannelId_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

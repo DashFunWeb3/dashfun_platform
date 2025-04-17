@@ -6,13 +6,15 @@
 package main
 
 import (
+	"context"
+	"github.com/dashfun_web3/common/tools"
 	"github.com/dashfun_web3/usercenter/internal/repo"
 	"github.com/dashfun_web3/usercenter/internal/server"
 	"github.com/dashfun_web3/usercenter/internal/service"
 	"github.com/google/wire"
 )
 
-func InitApp() (*App, error) {
-	wire.Build(NewApp, service.ProviderSet, repo.ProviderSet, server.ProviderSet)
+func InitApp(ctx context.Context) (*App, error) {
+	wire.Build(NewApp, service.ProviderSet, repo.ProviderSet, server.ProviderSet, tools.NewScheduler)
 	return &App{}, nil
 }

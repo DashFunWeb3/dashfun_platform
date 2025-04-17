@@ -1,9 +1,11 @@
 package main
 
 import (
+	"context"
 	"github.com/dashfun_web3/common/tools"
 	"github.com/dashfun_web3/common/zaplog"
 	"github.com/dashfun_web3/usercenter/internal/conf"
+	"github.com/dashfun_web3/usercenter/internal/third_part/telegram"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 )
@@ -12,12 +14,22 @@ type App struct {
 	grpcServer *grpc.Server
 }
 
-func (app *App) Run() {
+func (app *App) Run(ctx context.Context) {
 	serverPort := conf.LC().GRpcCfg.ServePort
-	tools.ServeGRpcAndRegisterToNacos(app.grpcServer, serverPort, *conf.LC().NacosCfg, 1.0, conf.NacosNamespace())
+	telegram.Get()
+	_, unreg := tools.ServeGRpcAndRegisterToNacos(app.grpcServer, serverPort, *conf.LC().NacosCfg, 1.0, conf.NacosNamespace())
 	//app.startGrpcServer(int(serverPort))
 	//app.registerToNacos(int(serverPort))
-	select {}
+	for {
+		select {
+		case <-ctx.Done():
+			zap.S().Info("App is shutting down...")
+			if unreg != nil {
+				unreg()
+			}
+			return
+		}
+	}
 }
 
 //func (app *App) startGrpcServer(grpcPort int) {
@@ -144,9 +156,12 @@ func main() {
 
 	zap.S().Info("DashFun UserCenter Started")
 
-	app, err := InitApp()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	app, err := InitApp(ctx)
 	if err != nil {
 		panic(err)
 	}
-	app.Run()
+	tools.RunWithSignal(ctx, cancel, app.Run)
 }

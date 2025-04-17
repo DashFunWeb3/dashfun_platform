@@ -22,7 +22,7 @@ type DashFunUser struct {
 
 // DashFunChannelInfo 用户渠道信息
 type DashFunChannelInfo struct {
-	Id        string          `json:"id" bson:"id"`                 //用户Id
+	Id        string          `json:"id" bson:"_id"`                //用户Id
 	ChannelId string          `json:"channel_id" bson:"channel_id"` //渠道id
 	From      DashFunUserFrom `json:"from" bson:"from"`             //用户来源
 	AuthData  string          `json:"auth_data" bson:"auth_data"`   //渠道认证数据

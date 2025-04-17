@@ -12,7 +12,7 @@ import (
 )
 
 // ServeGRpcAndRegisterToNacos 创建一个grpc服务并注册到nacos，如果servePort==0则随机选择端口，返回上报给nacos的ip和端口，如果出现错误会panic
-func ServeGRpcAndRegisterToNacos(server *grpc.Server, servePort uint, nacosCfg config.NacosCfg, weight float64, nacosNamespace string) *net.TCPAddr {
+func ServeGRpcAndRegisterToNacos(server *grpc.Server, servePort uint, nacosCfg config.NacosCfg, weight float64, nacosNamespace string) (*net.TCPAddr, func()) {
 	lis, err := net.Listen("tcp", fmt.Sprintf(":%d", servePort))
 	if err != nil {
 		log.Printf("failed to listen: %v\n", err)
@@ -30,7 +30,7 @@ func ServeGRpcAndRegisterToNacos(server *grpc.Server, servePort uint, nacosCfg c
 	}()
 
 	//register to nacos
-	err = registerToNacos(serveIp, grpcPort, nacosCfg, weight, nacosNamespace)
+	unreg, err := registerToNacos(serveIp, grpcPort, nacosCfg, weight, nacosNamespace)
 	if err != nil {
 		panic(err)
 	}
@@ -41,10 +41,10 @@ func ServeGRpcAndRegisterToNacos(server *grpc.Server, servePort uint, nacosCfg c
 	return &net.TCPAddr{
 		IP:   net.ParseIP(serveIp),
 		Port: grpcPort,
-	}
+	}, unreg
 }
 
-func registerToNacos(serveIp string, grpcPort int, nacosCfg config.NacosCfg, weight float64, nacosNamespace string) error {
+func registerToNacos(serveIp string, grpcPort int, nacosCfg config.NacosCfg, weight float64, nacosNamespace string) (func(), error) {
 	serverConfig := []constant.ServerConfig{{
 		IpAddr: nacosCfg.ServerAddr, Port: nacosCfg.Port,
 	}}
@@ -60,7 +60,7 @@ func registerToNacos(serveIp string, grpcPort int, nacosCfg config.NacosCfg, wei
 	})
 	if err != nil {
 		log.Printf("create Nacos naming client error: %v\n", err)
-		return err
+		return nil, err
 	}
 
 	serviceName := nacosCfg.ServiceName + ".service"
@@ -76,8 +76,16 @@ func registerToNacos(serveIp string, grpcPort int, nacosCfg config.NacosCfg, wei
 	})
 
 	if err != nil {
-		return err
+		return nil, err
 	}
 
-	return nil
+	unreg := func() {
+		namingClient.DeregisterInstance(vo.DeregisterInstanceParam{
+			Ip:          serveIp,
+			Port:        uint64(grpcPort),
+			ServiceName: serviceName,
+		})
+	}
+
+	return unreg, nil
 }

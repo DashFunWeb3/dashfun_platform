@@ -13,6 +13,7 @@ import "google/protobuf/empty.proto";
 // 登录请求，referrerId为推荐人ID，验证信息在metadata里
 message LoginRequest {
   string referrerId = 1;
+  bool autoCreate = 2; // 是否自动创建用户
 }
 
 message LoginResponse {
@@ -23,6 +24,36 @@ message GetUserRequest {
   string userId = 1;
 }
 
+message GetUserByAuthRequest {
+  bool onlineOnly = 1; // 是否只获取在线用户
+}
+
+message GetUserAvatarRequest {
+  string userId = 1;
+}
+
+message GetUserAvatarResponse {
+  bytes avatar = 1;
+}
+
+message UserBindWalletRequest {
+  string userId = 1;
+  string walletAddress = 2; // 钱包地址
+  string walletChain = 3; // 钱包链
+}
+
+message GetUserChannelIdRequest {
+  string userId = 1;
+  int32 from = 2; // 来源,1=telegram ... 详见common_data.DashFunUserFrom
+}
+
+message GetUserChannelIdResponse {
+  string channelId = 1;
+}
+
+message UserBindWalletResponse {
+}
+
 service UserService {
   // 心跳请求，用户验证信息在metadata里
   rpc HeartBeat(google.protobuf.Empty) returns(google.protobuf.Empty);
@@ -30,7 +61,15 @@ service UserService {
   // 登录请求，referrerId为推荐人ID，验证信息在metadata里
   rpc Login(LoginRequest) returns (LoginResponse);
 
+  // 根据当前验证信息，获取用户信息, 用户验证信息在metadata里
+  rpc GetUserByAuth(GetUserByAuthRequest) returns (common.DashFunUserPb);
+
   // 获取用户信息，服务器调用，不需要验证
   rpc GetUser(GetUserRequest) returns (common.DashFunUserPb);
 
+  rpc GetUserAvatar(GetUserAvatarRequest) returns (GetUserAvatarResponse);
+
+  rpc UserBindWallet(UserBindWalletRequest) returns (UserBindWalletResponse);
+
+  rpc GetUserChannelId(GetUserChannelIdRequest) returns (GetUserChannelIdResponse);
 }

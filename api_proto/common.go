@@ -5,7 +5,7 @@ import (
 	"github.com/dashfun_web3/common_data"
 )
 
-func DashFunUserToPb(user *common_data.DashFunUser) *common.DashFunUserPb {
+func DashFunUserToPb(user *common_data.DashFunUser, isNewCreated bool) *common.DashFunUserPb {
 	return &common.DashFunUserPb{
 		UserId:        user.Id,
 		DisplayName:   user.DisplayName,
@@ -16,6 +16,7 @@ func DashFunUserToPb(user *common_data.DashFunUser) *common.DashFunUserPb {
 		LogoffTime:    user.LogoffTime,
 		ReferrerId:    user.ReferrerId,
 		WalletAddress: user.WalletAddress,
+		NewCreated:    isNewCreated,
 	}
 }
 func PbToDashFunUser(pb *common.DashFunUserPb) *common_data.DashFunUser {

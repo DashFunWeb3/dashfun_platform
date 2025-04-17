@@ -7,6 +7,8 @@
 package main
 
 import (
+	"context"
+	"github.com/dashfun_web3/common/tools"
 	"github.com/dashfun_web3/usercenter/internal/repo"
 	"github.com/dashfun_web3/usercenter/internal/server"
 	"github.com/dashfun_web3/usercenter/internal/service"
@@ -14,14 +16,16 @@ import (
 
 // Injectors from wire.go:
 
-func InitApp() (*App, error) {
+func InitApp(ctx context.Context) (*App, error) {
 	userRepo := repo.NewUserRepo()
 	userChannelRepo := repo.NewUserChannelRepo()
-	sessionService := service.NewSessionService()
+	scheduler := tools.NewScheduler(ctx)
+	sessionService := service.NewSessionService(scheduler)
 	avatarService := service.NewAvatarService()
 	userService := service.NewUserService(userRepo, userChannelRepo, sessionService, avatarService)
-	serverUserService := server.NewUserService(userService, sessionService)
-	grpcServer := server.NewGRPCServer(serverUserService)
+	serverUserService := server.NewUserService(userService, sessionService, avatarService)
+	healthService := server.NewHealthService()
+	grpcServer := server.NewGRPCServer(serverUserService, healthService)
 	app := NewApp(grpcServer)
 	return app, nil
 }

@@ -54,7 +54,7 @@ func (u *UserService) getReferrerUser(referrerId string) *common_data.DashFunUse
 	return referrer
 }
 
-func (u *UserService) loginUser(channelInfo data.ChannelInfo) (*common_data.DashFunUser, bool, error) {
+func (u *UserService) loginUser(channelInfo data.ChannelInfo, autoCreate bool) (*common_data.DashFunUser, bool, error) {
 	ci, err := u.userChannelRepo.GetByChannelId(channelInfo.GetChannelId())
 	if err != nil && !errors.Is(err, apperrors.ErrChannelInfoNotFound) {
 		return nil, false, err
@@ -63,6 +63,9 @@ func (u *UserService) loginUser(channelInfo data.ChannelInfo) (*common_data.Dash
 	var user *common_data.DashFunUser
 	newCreate := false
 	if ci == nil {
+		if !autoCreate {
+			return nil, false, apperrors.ErrUserNotFound
+		}
 		//create new user
 		user = &common_data.DashFunUser{
 			Id:          u.newUserId(),
@@ -81,19 +84,6 @@ func (u *UserService) loginUser(channelInfo data.ChannelInfo) (*common_data.Dash
 			return nil, false, err
 		}
 
-		//save channel info
-		ci = &common_data.DashFunChannelInfo{
-			Id:        user.Id,
-			ChannelId: channelInfo.GetChannelId(),
-			From:      channelInfo.GetFrom(),
-			AuthData:  channelInfo.GetAuthData(),
-		}
-		_, errc := u.userChannelRepo.SaveOrUpdate(ci)
-
-		if errc != nil {
-			zap.S().Errorw("save channel info error", "channelInfo", ci, "err", errc)
-			return nil, false, errc
-		}
 		zap.S().Debugw("User Created", "user", user)
 
 	} else {
@@ -106,6 +96,19 @@ func (u *UserService) loginUser(channelInfo data.ChannelInfo) (*common_data.Dash
 		//update display name
 		user.DisplayName = channelInfo.GetDisplayName()
 		user.UserName = channelInfo.GetUsername()
+	}
+
+	//save channel info
+	ci = &common_data.DashFunChannelInfo{
+		Id:        user.Id,
+		ChannelId: channelInfo.GetChannelId(),
+		From:      channelInfo.GetFrom(),
+		AuthData:  channelInfo.GetAuthData(),
+	}
+	_, errc := u.userChannelRepo.SaveOrUpdate(ci)
+
+	if errc != nil {
+		zap.S().Errorw("save channel info error", "channelInfo", ci, "err", errc)
 	}
 	return user, newCreate, nil
 }
@@ -129,27 +132,36 @@ func (u *UserService) ProcessAuth(from common_data.DashFunUserFrom, authData str
 }
 
 // UserLogin 用户登录逻辑，根据来源渠道进行处理
-func (u *UserService) UserLogin(from common_data.DashFunUserFrom, authData, referrerId string) (*data.UserSession, error) {
+// return session, 是否新创建的用户，error
+func (u *UserService) UserLogin(from common_data.DashFunUserFrom, authData, referrerId string, autoCreate bool) (*common_data.DashFunUser, data.ChannelInfo, bool, error) {
 	channelInfo, err := u.ProcessAuth(from, authData)
 	if err != nil {
-		return nil, err
+		return nil, nil, false, err
 	}
 
 	// 检查用户是否已经登录(可能通过别的渠道登录过)
-	session := u.session.GetSessionByChannelId(channelInfo.GetChannelId())
+	session := u.session.GetSessionByChannelId(channelInfo.GetChannelId(), true)
 	var user *common_data.DashFunUser
 	var newCreate = false
 	if session != nil {
 		//用户已经通过该渠道登录登录，更新登录信息
 		session.UpdateLoginInfo(channelInfo)
 		user = session.User
+		//save channel info
+		ci := &common_data.DashFunChannelInfo{
+			Id:        user.Id,
+			ChannelId: channelInfo.GetChannelId(),
+			From:      channelInfo.GetFrom(),
+			AuthData:  channelInfo.GetAuthData(),
+		}
+		u.userChannelRepo.SaveOrUpdate(ci)
 	} else {
 		//用户登录，创建session
-		user, newCreate, err = u.loginUser(channelInfo)
+		user, newCreate, err = u.loginUser(channelInfo, autoCreate)
 		if err != nil {
-			return nil, err
+			return nil, nil, false, err
 		}
-		session = u.session.CreateSession(user, channelInfo)
+		session = u.session.CreateOrUpdateSession(user, channelInfo)
 	}
 
 	// get referrer
@@ -170,7 +182,7 @@ func (u *UserService) UserLogin(from common_data.DashFunUserFrom, authData, refe
 	_, err = u.userRepo.SaveOrUpdate(user)
 	if err != nil {
 		zap.S().Errorw("save user error", "user", user, "err", err)
-		return nil, err
+		return nil, nil, false, err
 	}
 
 	u.avatarService.UpdateUserAvatarIfNotExist(user.Id, channelInfo.GetAvatar())
@@ -183,7 +195,7 @@ func (u *UserService) UserLogin(from common_data.DashFunUserFrom, authData, refe
 		zap.S().Infow("user login debug", "channelId", channelInfo.GetChannelId(), "from", from, "authData", channelInfo.GetAuthData())
 	}
 
-	return session, nil
+	return user, channelInfo, newCreate, nil
 }
 
 func (u *UserService) UserHeartbeat(from common_data.DashFunUserFrom, authData string) error {
@@ -192,14 +204,9 @@ func (u *UserService) UserHeartbeat(from common_data.DashFunUserFrom, authData s
 		return err
 	}
 
-	session := u.session.GetSessionByChannelId(channelInfo.GetChannelId())
+	session := u.session.GetSessionByChannelId(channelInfo.GetChannelId(), true)
 	if session == nil {
 		return apperrors.ErrUserNotFound
-	}
-
-	err = session.UpdateHeartbeat(channelInfo)
-	if err != nil {
-		return err
 	}
 
 	return nil
@@ -228,17 +235,56 @@ func (u *UserService) GetDashFunUser(userId string) (*common_data.DashFunUser, e
 	return user, nil
 }
 
-// GetUserByAuthData 根据用户授权数据获取用户信息
-func (u *UserService) GetUserByAuthData(from common_data.DashFunUserFrom, authData string) (*common_data.DashFunUser, error) {
+func (u *UserService) GetUserChannelId(userId string, from common_data.DashFunUserFrom) (string, error) {
+	session := u.session.GetSession(userId)
+
+	if session != nil {
+		loginInfo := session.GetLoginInfoByFrom(from)
+		if loginInfo != nil {
+			return loginInfo.ChannelInfo.GetChannelId(), nil
+		}
+	}
+
+	infos, err := u.userChannelRepo.GetUserAllChannelInfo(userId)
+	if err != nil {
+		return "", err
+	}
+	for _, info := range infos {
+		if info.From == from {
+			return info.ChannelId, nil
+		}
+	}
+
+	return "", apperrors.ErrChannelInfoNotFound
+}
+
+// GetUserByAuthData 根据用户授权数据获取用户信息，同时刷新session
+func (u *UserService) GetUserByAuthData(from common_data.DashFunUserFrom, authData string, onlineOnly bool) (*common_data.DashFunUser, data.ChannelInfo, error) {
 	channelInfo, err := u.ProcessAuth(from, authData)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 
-	session := u.session.GetSessionByChannelId(channelInfo.GetChannelId())
+	session := u.session.GetSessionByChannelId(channelInfo.GetChannelId(), true)
 	if session != nil {
-		return session.User, nil
+		session.UpdateLoginInfo(channelInfo)
+		return session.User, channelInfo, nil
 	}
 
-	return nil, nil
+	if !onlineOnly {
+		//TODO session不存在，到redis中查找
+		ci, err := u.userChannelRepo.GetByChannelId(channelInfo.GetChannelId())
+		if err != nil && !errors.Is(err, apperrors.ErrChannelInfoNotFound) {
+			return nil, nil, err
+		}
+		if ci != nil {
+			user, err := u.GetDashFunUser(ci.Id)
+			if err != nil {
+				return nil, nil, err
+			}
+			return user, channelInfo, nil
+		}
+	}
+
+	return nil, nil, apperrors.ErrUserSessionNotExist
 }
