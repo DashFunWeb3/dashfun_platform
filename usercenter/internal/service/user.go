@@ -198,6 +198,41 @@ func (u *UserService) UserLogin(from common_data.DashFunUserFrom, authData, refe
 	return user, channelInfo, newCreate, nil
 }
 
+// CreateUser 主动创建用户，只用于创建推广账号使用，from必须大于等于DF_UserFrom_Kol
+func (u *UserService) CreateUser(from common_data.DashFunUserFrom, username string) (*common_data.DashFunUser, error) {
+	if from < common_data.DF_UserFrom_Kol {
+		return nil, apperrors.ErrUserCannotCreateOnChannel
+	}
+	user := &common_data.DashFunUser{
+		Id:          u.newUserId(),
+		DisplayName: username,
+		UserName:    username,
+		AvatarUrl:   "",
+		From:        from,
+		CreateDate:  time.Now().UnixMilli(),
+		LoginTime:   time.Now().UnixMilli(),
+		LogoffTime:  0,
+	}
+	_, err := u.userRepo.SaveOrUpdate(user)
+	if err != nil {
+		zap.S().Errorw("create user error", "from", from, "username", username, "err", err)
+		return nil, err
+	}
+	return user, nil
+}
+
+// GetUsersFrom 根据来源获取用户列表，只能获取from >= DF_UserFrom_Kol的用户
+func (u *UserService) GetUsersFrom(from common_data.DashFunUserFrom) ([]*common_data.DashFunUser, error) {
+	if from < common_data.DF_UserFrom_Kol {
+		return nil, apperrors.ErrUserCannotCreateOnChannel
+	}
+	users, err := u.userRepo.GetUsersFrom(from)
+	if err != nil {
+		zap.S().Errorw("get users from error", "from", from, "err", err)
+		return nil, err
+	}
+	return users, nil
+}
 func (u *UserService) UserHeartbeat(from common_data.DashFunUserFrom, authData string) error {
 	channelInfo, err := u.ProcessAuth(from, authData)
 	if err != nil {

@@ -1,0 +1,16 @@
+#  env: Dev or Test or Prod
+env_cfg:
+  env: Dev
+
+log_file: leaderboard_center.log
+
+grpc_cfg:
+  # auto generate port
+  serve_port: 0
+
+nacos_cfg:
+  config_data_id: config-leaderboardcenter
+  service_name: leaderboard_center
+  server_addr: 127.0.0.1
+  port: 8848
+  rpc_port: 9848

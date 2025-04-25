@@ -54,6 +54,23 @@ message GetUserChannelIdResponse {
 message UserBindWalletResponse {
 }
 
+message CreateUserRequest {
+  int32 from = 1; // 详见common_data.DashFunUserFrom，创建用户的来源必须>=99999
+  string username = 2;
+}
+
+message CreateUserResponse {
+  common.DashFunUserPb user = 1;
+}
+
+message GetUserFromRequest {
+  int32 from = 1; // 详见common_data.DashFunUserFrom，只用来获取用CreateUserRequest创建的用户
+}
+
+message GetUserFromResponse{
+  repeated common.DashFunUserPb users = 1; // 用户列表
+}
+
 service UserService {
   // 心跳请求，用户验证信息在metadata里
   rpc HeartBeat(google.protobuf.Empty) returns(google.protobuf.Empty);
@@ -72,4 +89,8 @@ service UserService {
   rpc UserBindWallet(UserBindWalletRequest) returns (UserBindWalletResponse);
 
   rpc GetUserChannelId(GetUserChannelIdRequest) returns (GetUserChannelIdResponse);
+
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+
+  rpc GetUsersFrom(GetUserFromRequest) returns (GetUserFromResponse);
 }

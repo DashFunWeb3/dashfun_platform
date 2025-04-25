@@ -6,6 +6,8 @@ type UserRepo interface {
 	GetUserById(userId string) (*common_data.DashFunUser, error)
 	//GetUserByChannelId(channelId string) (*common_data.DashFunUser, error)
 	SaveOrUpdate(user *common_data.DashFunUser) (*common_data.DashFunUser, error)
+	// GetUsersFrom 根据from获取所有的用户信息，后台使用
+	GetUsersFrom(from common_data.DashFunUserFrom) ([]*common_data.DashFunUser, error)
 }
 
 // UserChannelRepo 用户渠道信息映射表，多个渠道可能对应一个用户

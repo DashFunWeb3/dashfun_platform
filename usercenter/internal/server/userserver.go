@@ -82,3 +82,28 @@ func (s *UserService) GetUserAvatar(ctx context.Context, req *v1.GetUserAvatarRe
 		Avatar: avatar,
 	}, err
 }
+
+func (s *UserService) CreateUser(ctx context.Context, req *v1.CreateUserRequest) (*v1.CreateUserResponse, error) {
+	user, err := s.userService.CreateUser(common_data.DashFunUserFrom(req.From), req.Username)
+	if err != nil {
+		return nil, err
+	}
+	return &v1.CreateUserResponse{
+		User: api_proto.DashFunUserToPb(user, true),
+	}, nil
+}
+
+func (s *UserService) GetUsersFrom(ctx context.Context, req *v1.GetUserFromRequest) (*v1.GetUserFromResponse, error) {
+	users, err := s.userService.GetUsersFrom(common_data.DashFunUserFrom(req.From))
+	if err != nil {
+		return nil, err
+	}
+	userPbs := make([]*common.DashFunUserPb, 0)
+	for _, user := range users {
+		userPbs = append(userPbs, api_proto.DashFunUserToPb(user, false))
+
+	}
+	return &v1.GetUserFromResponse{
+		Users: userPbs,
+	}, nil
+}

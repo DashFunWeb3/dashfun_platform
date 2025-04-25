@@ -18,6 +18,8 @@ var (
 	ErrChannelNotLogin = newError("channel not login")
 
 	ErrAuthMetadataNotFound = newError("metadata not found")
+
+	ErrUserCannotCreateOnChannel = newError("user cannot create on this channel")
 )
 
 func newError(msg string) error {

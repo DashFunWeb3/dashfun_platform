@@ -28,6 +28,8 @@ const (
 	UserService_GetUserAvatar_FullMethodName    = "/v1.UserService/GetUserAvatar"
 	UserService_UserBindWallet_FullMethodName   = "/v1.UserService/UserBindWallet"
 	UserService_GetUserChannelId_FullMethodName = "/v1.UserService/GetUserChannelId"
+	UserService_CreateUser_FullMethodName       = "/v1.UserService/CreateUser"
+	UserService_GetUsersFrom_FullMethodName     = "/v1.UserService/GetUsersFrom"
 )
 
 // UserServiceClient is the client API for UserService service.
@@ -45,6 +47,8 @@ type UserServiceClient interface {
 	GetUserAvatar(ctx context.Context, in *GetUserAvatarRequest, opts ...grpc.CallOption) (*GetUserAvatarResponse, error)
 	UserBindWallet(ctx context.Context, in *UserBindWalletRequest, opts ...grpc.CallOption) (*UserBindWalletResponse, error)
 	GetUserChannelId(ctx context.Context, in *GetUserChannelIdRequest, opts ...grpc.CallOption) (*GetUserChannelIdResponse, error)
+	CreateUser(ctx context.Context, in *CreateUserRequest, opts ...grpc.CallOption) (*CreateUserResponse, error)
+	GetUsersFrom(ctx context.Context, in *GetUserFromRequest, opts ...grpc.CallOption) (*GetUserFromResponse, error)
 }
 
 type userServiceClient struct {
@@ -125,6 +129,26 @@ func (c *userServiceClient) GetUserChannelId(ctx context.Context, in *GetUserCha
 	return out, nil
 }
 
+func (c *userServiceClient) CreateUser(ctx context.Context, in *CreateUserRequest, opts ...grpc.CallOption) (*CreateUserResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateUserResponse)
+	err := c.cc.Invoke(ctx, UserService_CreateUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *userServiceClient) GetUsersFrom(ctx context.Context, in *GetUserFromRequest, opts ...grpc.CallOption) (*GetUserFromResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserFromResponse)
+	err := c.cc.Invoke(ctx, UserService_GetUsersFrom_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UserServiceServer is the server API for UserService service.
 // All implementations must embed UnimplementedUserServiceServer
 // for forward compatibility.
@@ -140,6 +164,8 @@ type UserServiceServer interface {
 	GetUserAvatar(context.Context, *GetUserAvatarRequest) (*GetUserAvatarResponse, error)
 	UserBindWallet(context.Context, *UserBindWalletRequest) (*UserBindWalletResponse, error)
 	GetUserChannelId(context.Context, *GetUserChannelIdRequest) (*GetUserChannelIdResponse, error)
+	CreateUser(context.Context, *CreateUserRequest) (*CreateUserResponse, error)
+	GetUsersFrom(context.Context, *GetUserFromRequest) (*GetUserFromResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
 
@@ -170,6 +196,12 @@ func (UnimplementedUserServiceServer) UserBindWallet(context.Context, *UserBindW
 }
 func (UnimplementedUserServiceServer) GetUserChannelId(context.Context, *GetUserChannelIdRequest) (*GetUserChannelIdResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserChannelId not implemented")
+}
+func (UnimplementedUserServiceServer) CreateUser(context.Context, *CreateUserRequest) (*CreateUserResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateUser not implemented")
+}
+func (UnimplementedUserServiceServer) GetUsersFrom(context.Context, *GetUserFromRequest) (*GetUserFromResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUsersFrom not implemented")
 }
 func (UnimplementedUserServiceServer) mustEmbedUnimplementedUserServiceServer() {}
 func (UnimplementedUserServiceServer) testEmbeddedByValue()                     {}
@@ -318,6 +350,42 @@ func _UserService_GetUserChannelId_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserService_CreateUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).CreateUser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_CreateUser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).CreateUser(ctx, req.(*CreateUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _UserService_GetUsersFrom_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserFromRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).GetUsersFrom(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_GetUsersFrom_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).GetUsersFrom(ctx, req.(*GetUserFromRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // UserService_ServiceDesc is the grpc.ServiceDesc for UserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -352,6 +420,14 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetUserChannelId",
 			Handler:    _UserService_GetUserChannelId_Handler,
+		},
+		{
+			MethodName: "CreateUser",
+			Handler:    _UserService_CreateUser_Handler,
+		},
+		{
+			MethodName: "GetUsersFrom",
+			Handler:    _UserService_GetUsersFrom_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -30,19 +30,19 @@ func (u *UserRepoImpl) initDB() {
 	//create user collection
 	c := u.db.Collection("user_data")
 	u.c = c
-	//
-	//err := CreateIndexes(c, []IndexInfo{
-	//	{
-	//		FieldName: "channel_id",
-	//		Unique:    true,
-	//		Sort:      1,
-	//		IndexName: "index_channel_id",
-	//	},
-	//})
-	//
-	//if err != nil {
-	//	log.Fatal(err)
-	//}
+
+	err := mongo2.CreateIndexes(c, []mongo2.IndexInfo{
+		{
+			FieldName: "from",
+			Unique:    false,
+			Sort:      1,
+			IndexName: "index_from",
+		},
+	})
+
+	if err != nil {
+		log.Fatal(err)
+	}
 }
 
 func (u *UserRepoImpl) GetUserById(userId string) (*common_data.DashFunUser, error) {
@@ -81,4 +81,20 @@ func (u *UserRepoImpl) SaveOrUpdate(user *common_data.DashFunUser) (*common_data
 	}
 
 	return user, nil
+}
+
+func (u *UserRepoImpl) GetUsersFrom(from common_data.DashFunUserFrom) ([]*common_data.DashFunUser, error) {
+	filter := bson.M{"from": from}
+	cursor, err := u.c.Find(context.TODO(), filter)
+	if err != nil {
+		return nil, err
+	}
+	defer cursor.Close(context.TODO())
+
+	var users []*common_data.DashFunUser
+	if err := cursor.All(context.TODO(), &users); err != nil {
+		return nil, err
+	}
+
+	return users, nil
 }

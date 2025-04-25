@@ -6,4 +6,5 @@ use (
 	./usercenter
 	./common
 	./common_data
+	leaderboardcenter
 )

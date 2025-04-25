@@ -13,4 +13,5 @@ const (
 	WorkerSpinWheelId    = 80
 	WorkerRechargeId     = 90
 	WorkerSessionId      = 100
+	WorkerLeaderboardId  = 110
 )

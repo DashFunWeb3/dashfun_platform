@@ -114,7 +114,7 @@ func (c *MongoCursor[T]) Close() {
 	c.cursor.Close(context.Background())
 }
 
-func newMongoCursor[T any](c *mongo.Collection, filter *bson.D, batchSize int32) (*MongoCursor[T], error) {
+func NewMongoCursor[T any](c *mongo.Collection, filter *bson.D, batchSize int32) (*MongoCursor[T], error) {
 	mc := &MongoCursor[T]{
 		c: c,
 	}
