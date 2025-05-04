@@ -8,13 +8,24 @@ package main
 
 import (
 	"context"
+	"github.com/dashfun_web3/common/tools"
+	"leaderboardcenter/internal/repo"
 	"leaderboardcenter/internal/server"
+	"leaderboardcenter/internal/service"
 )
 
 // Injectors from wire.go:
 
 func InitApp(ctx context.Context) (*App, error) {
-	grpcServer := server.NewGrpcServer()
+	leaderboardDataRepo := repo.NewLeaderboardDataRepo()
+	leaderboardScoreRepo := repo.NewLeaderboardScoreRepo()
+	leaderboardHistoryRepo := repo.NewLeaderboardHistoryRepo()
+	redisService := service.NewRedisService()
+	leaderboardScoreProcessorService := service.NewLeaderboardScoreProcessorService(leaderboardScoreRepo, leaderboardHistoryRepo, redisService)
+	scheduler := tools.NewScheduler(ctx)
+	leaderboardService := service.NewLeaderboardService(leaderboardDataRepo, leaderboardScoreRepo, leaderboardHistoryRepo, redisService, leaderboardScoreProcessorService, scheduler)
+	leaderboardServer := server.NewLeaderboardServer(leaderboardService)
+	grpcServer := server.NewGrpcServer(leaderboardServer)
 	app := NewApp(grpcServer)
 	return app, nil
 }

@@ -1,4 +1,4 @@
-package utils
+package collections
 
 import (
 	"reflect"
@@ -63,7 +63,7 @@ func (b *baseList[T]) Size() int {
 }
 
 func (b *baseList[T]) Items() []T {
-	return b.items
+	return append([]T(nil), b.items...)
 }
 
 func (s *syncList[T]) Add(item T) {

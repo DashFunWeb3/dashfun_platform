@@ -1,0 +1,99 @@
+env_cfg:
+  env: Dev
+
+log_file: logs/fa_bot.log
+
+fa_config:
+  debug: false
+  app_name: DashFun
+  app_version: v1.0.0
+  measurement_id: G-5NBE95FF88
+
+bot_config:
+  # 全局分摊百分比
+  total_percent: 100
+  # 随机浮动百分比，3=±3%
+  total_percent_random: 3
+  # 用户总数
+  total_users: 30000
+  # 运行天数
+  running_days: 3
+  # 开始时间，不填就是当前时间
+  start_date:
+  # 运行时区,IANA 时区名
+  running_timezone: America/Vancouver
+  # 平台及用户比例
+  platforms: [ windows, mac, android, ios ]
+  platform_percent: [ 2,5,60,33 ]
+
+  # 目标MAU
+  target_mau: 100000
+  # 日新增设置，这里只设定30天之内的，必须覆盖1-30天，程序内不检测缺失
+  daily_users_inc:
+    # 1-7天的新增人数，总百分比，以及每日比例
+    - {
+      day: { min: 1, max: 7 },
+      # 1-7天的新增总比例，TargetMAU * 10%
+      inc: 10,
+      # 1-7天的新增人数百分比
+      day_percent: [ 10, 20, 15, 10, 12, 15, 18 ],
+    }
+    - {
+      day: { min: 8, max: 14 },
+      inc: 20,
+      day_percent: [ 18, 20, 22, 15, 10, 6, 9 ],
+    }
+    - {
+      day: { min: 15, max: 22 },
+      inc: 30,
+      day_percent: [ 8, 14, 16, 20, 14, 12, 7, 9 ],
+    }
+    - {
+      day: { min: 23, max: 30 },
+      inc: 40,
+      day_percent: [ 10, 15, 25, 18, 12, 8, 5, 7 ],
+    }
+
+  # 维持MAU的新增设置，只需要设置30天之后的新增波动百分比
+  keep_user_inc: {
+    # 30日后维持mau的新增人数
+    keep_inc: 2700,
+    vibrate_percent: { min: 60, max: 140 }
+  }
+
+  # 次日，7日，30日,90日留存
+  retention: [ 20,8,3,1 ]
+
+  # 每日新增百分比，长度应符合测试天数，总和应符合100%
+  # 这个没用了
+  daily_inc: [ 70, 25, 5 ]
+  # 各个时间段人数的比例配置,千分之
+  time_setting:
+    0: 20
+    1: 10
+    2: 5
+    3: 3
+    4: 3
+    5: 6
+    6: 10
+    7: 15
+    8: 20
+    9: 35
+    10: 40
+    11: 50
+    12: 60
+    13: 75
+    14: 55
+    15: 35
+    16: 30
+    17: 43
+    18: 50
+    19: 75
+    20: 100
+    21: 110
+    22: 100
+    23: 50
+
+mongo_cfg:
+  source: mongodb://127.0.0.1:27017/?maxPoolSize=20
+  database: DBBot

@@ -1,33 +1,38 @@
 package service
 
 import (
+	"github.com/dashfun_web3/common/apperrors"
 	"github.com/dashfun_web3/common/snowflake"
 	"github.com/dashfun_web3/common/tools"
+	"github.com/dashfun_web3/common/tools/collections"
 	"github.com/dashfun_web3/common_data"
-	"leaderboardcenter/internal/data"
 	"leaderboardcenter/internal/repo"
 	"log"
 	"strconv"
-	"sync"
 	"time"
 )
 
 type LeaderboardService struct {
-	dataRepo  repo.LeaderboardDataRepo
-	scoreRepo repo.LeaderboardScoreRepo
-	scheduler *tools.Scheduler
-	idGen     *snowflake.Worker
+	dataRepo         repo.LeaderboardDataRepo
+	scoreRepo        repo.LeaderboardScoreRepo
+	historyRepo      repo.LeaderboardHistoryRepo
+	redisService     *RedisService
+	scheduler        *tools.Scheduler
+	idGen            *snowflake.Worker
+	processorService *LeaderboardScoreProcessorService
 
 	// leaderboards key is leaderboardName
-	leaderboards     map[string]*data.LeaderboardData
-	leaderboardsLock sync.RWMutex
+	leaderboards collections.Map[string, *common_data.LeaderboardData]
 }
 
-func NewLeaderboardService(dataRepo repo.LeaderboardDataRepo, scoreRepo repo.LeaderboardScoreRepo, scheduler *tools.Scheduler) *LeaderboardService {
+func NewLeaderboardService(dataRepo repo.LeaderboardDataRepo, scoreRepo repo.LeaderboardScoreRepo, historyRepo repo.LeaderboardHistoryRepo, redisService *RedisService, processor *LeaderboardScoreProcessorService, scheduler *tools.Scheduler) *LeaderboardService {
 	s := &LeaderboardService{
-		dataRepo:  dataRepo,
-		scoreRepo: scoreRepo,
-		scheduler: scheduler,
+		dataRepo:         dataRepo,
+		scoreRepo:        scoreRepo,
+		historyRepo:      historyRepo,
+		scheduler:        scheduler,
+		processorService: processor,
+		redisService:     redisService,
 	}
 	s.init()
 	return s
@@ -39,10 +44,12 @@ func (s *LeaderboardService) init() {
 	if err != nil {
 		log.Panicf("get all leaderboards error: %v", err)
 	}
-	s.leaderboards = make(map[string]*data.LeaderboardData)
+	s.leaderboards = collections.NewSynchronizedMap[string, *common_data.LeaderboardData]()
 	for _, lb := range leaderboards {
-		s.leaderboards[lb.Name] = lb
+		s.leaderboards.Set(lb.Name, lb)
 	}
+
+	s.scheduler.Add("leaderboard_reset_check", time.Minute*1, s.scheduleCheckReset)
 }
 
 func (s *LeaderboardService) newLeaderboardId() string {
@@ -50,69 +57,174 @@ func (s *LeaderboardService) newLeaderboardId() string {
 	return "Lb" + strconv.FormatInt(id, 36)
 }
 
-func (s *LeaderboardService) CreateLeaderboard(name, gameId string, periodType data.LeaderboardPeriodType, scoreType string) (*data.LeaderboardData, error) {
-	leaderboardData := &data.LeaderboardData{
+func (s *LeaderboardService) GetLeaderboardById(id string) (*common_data.LeaderboardData, error) {
+	var lb *common_data.LeaderboardData
+	s.leaderboards.Range(func(key string, l *common_data.LeaderboardData) bool {
+		if l.Id == id {
+			lb = l
+			return false
+		}
+		return true
+	})
+	if lb == nil {
+		return nil, apperrors.ErrLeaderboardNotExisted
+	}
+	return lb, nil
+}
+
+func (s *LeaderboardService) GetLeaderboardByName(name string) (*common_data.LeaderboardData, error) {
+	if lb, ok := s.leaderboards.Get(name); ok {
+		return lb, nil
+	}
+	return nil, apperrors.ErrLeaderboardNotExisted
+}
+
+// CreateLeaderboardNX creates a new leaderboard if it does not exist.
+func (s *LeaderboardService) CreateLeaderboardNX(name, gameId string, periodType common_data.LeaderboardPeriodType, scoreType string) (*common_data.LeaderboardData, error) {
+	l, _ := s.GetLeaderboardByName(name)
+	if l != nil {
+		return l, apperrors.ErrLeaderboardExisted
+	}
+	return s.CreateLeaderboard(name, gameId, periodType, scoreType)
+}
+
+func (s *LeaderboardService) CreateLeaderboard(name, gameId string, periodType common_data.LeaderboardPeriodType, scoreType string) (*common_data.LeaderboardData, error) {
+	leaderboardData := &common_data.LeaderboardData{
 		Id:         s.newLeaderboardId(),
 		Name:       name,
 		GameId:     gameId,
 		PeriodType: periodType,
 		ScoreType:  scoreType,
 		ResetTime:  GetResetTime(time.Now(), periodType),
+		InitTime:   time.Now().Unix(),
+		Status:     common_data.LeaderboardStatus_Active,
 	}
 
-	return s.dataRepo.SaveOrUpdate(leaderboardData)
-}
-
-func GetResetTime(t time.Time, periodType data.LeaderboardPeriodType) int64 {
-	if periodType == data.LeaderboardPeriod_Forever {
-		return 0
+	_, err := s.dataRepo.SaveOrUpdate(leaderboardData)
+	if err != nil {
+		return nil, err
 	}
-	switch periodType {
-	case data.LeaderboardPeriod_Daily:
-		return GetEndOfDay(t).Unix()
-	case data.LeaderboardPeriod_Weekly:
-		return GetEndOfWeek(time.Now()).Unix()
-	case data.LeaderboardPeriod_Monthly:
-		return GetEndOfMonth(time.Now()).Unix()
-	case data.LeaderboardPeriod_Yearly:
-		return GetEndOfYear(time.Now()).Unix()
-	default:
-		return 0
+	s.leaderboards.Set(name, leaderboardData)
+	s.processorService.GetProcessor(leaderboardData)
+
+	return leaderboardData, nil
+}
+
+// UserScoreChanged 用户积分变化，接收积分变化(delta)，根据scoreType更新所有匹配的排行榜
+func (s *LeaderboardService) UserScoreChanged(userId string, scoreDelta int64, scoreType string) (map[string]*common_data.LeaderboardRankData, error) {
+	processors := s.processorService.GetProcessorsByScoreType(scoreType)
+
+	after := make(map[string]*common_data.LeaderboardRankData)
+
+	for _, p := range processors {
+		//获取排行榜数据，这样是为了通过GetLeaderboardByName加锁
+		l, err := s.GetLeaderboardByName(p.GetLeaderboardData().Name)
+		if err != nil {
+			continue
+		}
+		if l.Status == common_data.LeaderboardStatus_Reseting {
+			//排行榜正在重置中，跳过
+			continue
+		}
+		_, err = p.AddUserScore(userId, scoreDelta)
+		if err != nil {
+			return nil, err
+		}
+		rank, err := p.GetUserRank(userId)
+		if err != nil {
+			return nil, err
+		}
+		after[p.GetLeaderboardData().Name] = rank
 	}
+
+	return after, nil
 }
 
-func GetEndOfDay(t time.Time) time.Time {
-	t = t.UTC()
-	return time.Date(t.Year(), t.Month(), t.Day(), 23, 59, 59, 0, time.UTC)
+// UserScoreUpdated  用户积分更新，接收新的积分最终值，根据scoreType更新所有匹配的排行榜
+func (s *LeaderboardService) UserScoreUpdated(userId string, score int64, scoreType string) (map[string]*common_data.LeaderboardRankData, error) {
+	processors := s.processorService.GetProcessorsByScoreType(scoreType)
+
+	after := make(map[string]*common_data.LeaderboardRankData)
+
+	for _, p := range processors {
+		//获取排行榜数据，这样是为了通过GetLeaderboardByName加锁
+		l, err := s.GetLeaderboardByName(p.GetLeaderboardData().Name)
+		if err != nil {
+			continue
+		}
+		if l.Status == common_data.LeaderboardStatus_Reseting {
+			//排行榜正在重置中，跳过
+			continue
+		}
+
+		err = p.SetUserScore(userId, score)
+		if err != nil {
+			return nil, err
+		}
+		rank, err := p.GetUserRank(userId)
+		if err != nil {
+			return nil, err
+		}
+		after[p.GetLeaderboardData().Name] = rank
+	}
+	return after, nil
 }
 
-// GetEndOfWeek 获取当前时间所在周的结束时间（周日 23:59:59）
-func GetEndOfWeek(t time.Time) time.Time {
-	t = t.UTC()
-	// 获取当前时间是周几（0 表示周日，1 表示周一，依此类推）
-	weekday := t.Weekday()
-	// 计算距离周日的天数差
-	daysUntilSunday := (7 - int(weekday)) % 7
-	// 获取周日的时间
-	endOfWeek := t.AddDate(0, 0, daysUntilSunday)
-	// 设置时间为当天的 23:59:59 (UTC)
-	return time.Date(endOfWeek.Year(), endOfWeek.Month(), endOfWeek.Day(), 23, 59, 59, 0, time.UTC)
+// GetLeaderboardList 获取排行榜列表，返回排行榜前limit名的数据，如果userId!=nil，则同时返回userId在排行榜中的排名
+func (s *LeaderboardService) GetLeaderboardList(userId, leaderboardName string, limit int32) ([]*common_data.LeaderboardRankData, error) {
+	leaderboard, err := s.GetLeaderboardByName(leaderboardName)
+	if err != nil {
+		return nil, err
+	}
+
+	p := s.processorService.GetProcessor(leaderboard)
+	if p == nil {
+		return nil, apperrors.ErrLeaderboardProcessorNotExisted
+	}
+
+	rankData, err := p.GetTopN(int64(limit))
+	if err != nil {
+		return nil, err
+	}
+
+	if userId != "" {
+		userRank, err := p.GetUserRank(userId)
+		if err != nil {
+			return nil, err
+		}
+		rankData = append(rankData, userRank)
+	}
+
+	return rankData, nil
 }
 
-// GetEndOfMonth 获取当前时间所在月的最后一天 23:59:59
-func GetEndOfMonth(t time.Time) time.Time {
-	t = t.UTC()
-	// 获取下个月的第一天
-	nextMonth := t.AddDate(0, 1, -t.Day()+1)
-	// 获取本月最后一天
-	lastDayOfMonth := nextMonth.AddDate(0, 0, -1)
-	// 设置时间为当天的 23:59:59 (UTC)
-	return time.Date(lastDayOfMonth.Year(), lastDayOfMonth.Month(), lastDayOfMonth.Day(), 23, 59, 59, 0, time.UTC)
-}
+func (s *LeaderboardService) scheduleCheckReset() {
+	s.leaderboards.Range(func(key string, l *common_data.LeaderboardData) bool {
+		go func() {
+			if l.PeriodType == common_data.LeaderboardPeriod_Forever || l.ResetTime == 0 {
+				return
+			}
+			if l.ResetTime < time.Now().Unix() {
+				//排行榜需要重置
+				l.Status = common_data.LeaderboardStatus_Reseting
+				s.dataRepo.SaveOrUpdate(l)
 
-// GetEndOfYear 获取当前时间所在年的最后一天 23:59:59
-func GetEndOfYear(t time.Time) time.Time {
-	t = t.UTC()
-	// 设置时间为当年的 12 月 31 日 23:59:59 (UTC)
-	return time.Date(t.Year(), 12, 31, 23, 59, 59, 0, time.UTC)
+				p := s.processorService.GetProcessor(l)
+				err := p.Reset()
+				if err != nil {
+					log.Printf("reset leaderboard %s error: %v", l.Name, err)
+					return
+				}
+
+				l.InitTime = time.Now().Unix()
+				l.ResetTime = GetResetTime(time.Now(), l.PeriodType)
+				l.Status = common_data.LeaderboardStatus_Active
+
+				s.dataRepo.SaveOrUpdate(l)
+			}
+			return
+		}()
+		return true
+	})
+
 }

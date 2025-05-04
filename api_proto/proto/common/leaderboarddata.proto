@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package common;
+
+option go_package = "github.com/dashfun_web3/api_proto/gen/common;common";
+
+message LeaderboardDataPb {
+  string leaderboardId = 1; // 排行榜ID
+  string name = 2; // 排行榜名称
+  string gameId = 3; // 游戏ID
+  int32 periodType = 4; // 排行榜周期类型 @see data.LeaderboardPeriodType
+  string scoreType = 5; // 排行榜分数类型
+  int64 initTime = 6; // 排行榜开始时间
+  int64 resetTime = 7; // 排行重置束时间
+  int32 status = 8; // 排行榜状态 @see data.LeaderboardStatus
+}
+
+message LeaderboardRankDataPb {
+  string leaderboardId = 1; // 排行榜ID
+  string userId = 2; // 用户ID
+  int64 rank = 3; // 排名
+  int64 score = 4; // 分数
+}

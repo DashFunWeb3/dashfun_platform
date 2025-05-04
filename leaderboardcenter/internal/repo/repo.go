@@ -15,4 +15,9 @@ func NewLeaderboardScoreRepo() LeaderboardScoreRepo {
 	return r
 }
 
-var ProviderSet = wire.NewSet(NewLeaderboardDataRepo, NewLeaderboardScoreRepo)
+func NewLeaderboardHistoryRepo() LeaderboardHistoryRepo {
+	r := mongo.NewLeaderboardHistoryRepo()
+	return r
+}
+
+var ProviderSet = wire.NewSet(NewLeaderboardDataRepo, NewLeaderboardScoreRepo, NewLeaderboardHistoryRepo)

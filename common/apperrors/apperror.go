@@ -20,6 +20,10 @@ var (
 	ErrAuthMetadataNotFound = newError("metadata not found")
 
 	ErrUserCannotCreateOnChannel = newError("user cannot create on this channel")
+
+	ErrLeaderboardNotExisted          = newError("leaderboard not existed")
+	ErrLeaderboardExisted             = newError("leaderboard existed")
+	ErrLeaderboardProcessorNotExisted = newError("leaderboard processor not existed")
 )
 
 func newError(msg string) error {

@@ -6,5 +6,6 @@ use (
 	./usercenter
 	./common
 	./common_data
-	leaderboardcenter
+	./leaderboardcenter
+	./firebase_bot
 )

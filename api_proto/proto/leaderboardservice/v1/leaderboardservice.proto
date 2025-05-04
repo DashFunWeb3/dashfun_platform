@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package v1;
+
+option go_package = "github.com/dashfun_web3/api_proto/gen/leaderboardservice/v1;v1";
+option java_multiple_files = true;
+option java_package = "com.dashfun.api_proto.api.leaderboardservice.v1";
+option java_outer_classname = "LeaderboardServiceProtoV1";
+
+import "common/leaderboarddata.proto";
+import "google/protobuf/empty.proto";
+
+message CreateLeaderboardNXRequest {
+  string name = 1;
+  string gameId = 2;
+  int32 periodType = 3; // forever =1, daily = 2, weekly = 3, monthly = 4, yearly = 5 @see data.LeaderboardPeriodType
+  string scoreType = 4;
+}
+
+message CreateLeaderboardNXResponse {
+  common.LeaderboardDataPb leaderboard = 1;
+  bool isNew = 2; // 是否是新创建的排行榜
+}
+
+
+message UserScoreChangedRequest {
+  string userId = 1;
+  int64 scoreDelta = 2;
+  string scoreType = 3;
+}
+
+message UserScoreChangedResponse {
+  repeated common.LeaderboardRankDataPb rankData = 1;
+}
+
+message UserScoreUpdatedRequest {
+  string userId = 1;
+  int64 score = 2;
+  string scoreType = 3;
+}
+
+message UserScoreUpdatedResponse {
+  repeated common.LeaderboardRankDataPb rankData = 1;
+}
+
+// GetLeaderboardRequest 获取排行榜信息，如果leaderboardId不为空，则按id查询，否则按name查询
+message GetLeaderboardRequest {
+  string leaderboardId = 1;
+  string leaderboardName = 2;
+}
+
+message GetLeaderboardResponse {
+  common.LeaderboardDataPb leaderboard = 1;
+}
+
+message GetLeaderboardTopNRequest {
+  string leaderboardId = 1;
+  int32 n = 2;
+  string userId = 3; // 用户ID
+}
+
+message GetLeaderboardTopNResponse {
+  repeated common.LeaderboardRankDataPb rankData = 1;
+}
+
+service LeaderboardService {
+  // 创建排行榜 If Not Exists
+  rpc CreateLeaderboardNX(CreateLeaderboardNXRequest) returns (CreateLeaderboardNXResponse);
+  // 用户分数变化，增量值
+  rpc UserScoreChanged(UserScoreChangedRequest) returns (UserScoreChangedResponse);
+  // 用户分数更新，最终值
+  rpc UserScoreUpdated(UserScoreUpdatedRequest) returns (UserScoreUpdatedResponse);
+  // 获取排行榜信息
+  rpc GetLeaderboard(GetLeaderboardRequest) returns (GetLeaderboardResponse);
+  // 获取排行榜前N名
+  rpc GetLeaderboardTopN(GetLeaderboardTopNRequest) returns (GetLeaderboardTopNResponse);
+}

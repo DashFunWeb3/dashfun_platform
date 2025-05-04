@@ -1,0 +1,45 @@
+package data
+
+import (
+	"github.com/dashfun_web3/common/events"
+)
+
+type UserRefreshEvent struct {
+}
+
+var UserRefreshEvt = &UserRefreshEvent{}
+
+type UserLoginEvent struct {
+	User *User
+}
+
+type UserLogoutEvent struct {
+	User *User
+}
+
+type NewUserEvent struct {
+	User *User
+}
+
+func NewUserLoginEvent(user *User) *UserLoginEvent {
+	return &UserLoginEvent{
+		User: user,
+	}
+}
+
+func NewUserLogoutEvent(user *User) *UserLogoutEvent {
+	return &UserLogoutEvent{
+		User: user,
+	}
+}
+
+func NewNewUserEvent(user *User) *NewUserEvent {
+	return &NewUserEvent{
+		User: user,
+	}
+}
+
+var UserRefreshEvents = events.NewEvent[*UserRefreshEvent]()
+var UserLoginEvents = events.NewEvent[*UserLoginEvent]()
+var UserLogoutEvents = events.NewEvent[*UserLogoutEvent]()
+var NewUserEvents = events.NewEvent[*NewUserEvent]()
