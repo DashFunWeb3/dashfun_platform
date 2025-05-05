@@ -133,6 +133,30 @@ func (fu *FirebaseUser) onEnterPage(page *bot.PageViewSetting) {
 	}
 }
 
+func (fu *FirebaseUser) PaymentReport(itemId, itemTitle, category, brand, txId string, price int) {
+
+	item := &common.M{
+		"id":       itemId,
+		"name":     itemTitle,
+		"category": category,
+		"brand":    brand,
+		"price":    price, //fmt.Sprintf("%.2f", float64(price)/100),
+	}
+	items := make([]common.M, 1)
+	items[0] = *item
+	params := &common.M{
+		"cu":             "USD",
+		"value":          price, //fmt.Sprintf("%.2f", float64(price)/100),
+		"transaction_id": txId,
+		"items":          items,
+		"dl":             bot.GetPageUrl("/game-center/recharge"),
+		"dt":             "DashFun",
+		"method":         "Telegram",
+	}
+
+	fu.fa.LogEvent("purchase", *params)
+}
+
 func (fu *FirebaseUser) reportCurrentPage() {
 	t := time.Now().UnixMilli() - fu.LatestReportTime
 	p := fu.currPage

@@ -11,8 +11,9 @@ type OnlineTimeSetting struct {
 
 type ActiveSetting struct {
 	Days               int `json:"days" bson:"days"`                                //登录日，刷新第几日登陆
-	Login              int `json:"login" bson:"login"`                              //每日登录次数
+	Login              int `json:"login" bson:"login"`                              //每日登录次数，目前没用
 	ActiveTimePerLogin int `json:"active_time_per_login" bson:"activeTimePerLogin"` //每次登陆的最大活跃时长,如果剩余登录次数==1，则会忽略这个值，耗尽所有在线时长, 没用了
+	PayAmount          int `json:"pay_amount" bson:"payAmount"`                     //付费金额，单位分，>0则用户会在这天登录时进行付费
 }
 
 type UserBehaviour struct {

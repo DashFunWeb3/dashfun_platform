@@ -43,9 +43,11 @@ func (rs *RecordService) onSaveChanged() {
 		BatchId:       cfg.BatchId(),
 		AmountSetting: rs.amountSetting,
 	}
-	err := rs.recordRepo.SaveOrUpdate(rs.recordSave)
-	if err != nil {
-		zap.S().Errorf("保存刷新数量设置失败：%s", err.Error())
+	if rs.recordRepo != nil {
+		err := rs.recordRepo.SaveOrUpdate(rs.recordSave)
+		if err != nil {
+			zap.S().Errorf("保存刷新数量设置失败：%s", err.Error())
+		}
 	}
 }
 
@@ -57,16 +59,19 @@ func (rs *RecordService) init() {
 
 	// 初始化刷新记录
 	rs.record = &data.Record{
-		DayRefreshCount: make([]data.DayRefreshCount, 0),
-		HourOfDay:       now.Hour(),
-		StartTime:       startTime.UnixMilli(),
-		TargetPercent:   utils.CheckZero(cfg.TotalPercent, 100),
+		DayRefreshCount:       make([]data.DayRefreshCount, 0),
+		HourOfDay:             now.Hour(),
+		StartTime:             startTime.UnixMilli(),
+		TargetPercent:         utils.CheckZero(cfg.TotalPercent, 100),
+		RunningHoursOverwrite: 0,
 	}
 
 	rs.targetPercentRandom = cfg.TotalPercentRandom
 	rs.timeSetting = cfg.TimeSetting
-
-	save, _ := rs.recordRepo.GetRecord(cfg.BatchId())
+	var save *data.RecordSave
+	if rs.recordRepo != nil {
+		save, _ = rs.recordRepo.GetRecord(cfg.BatchId())
+	}
 
 	day30amount := make([]int, 30)
 	// 计算每天的刷新数量
@@ -111,10 +116,6 @@ func (rs *RecordService) init() {
 
 	rs.onSaveChanged()
 
-	rs.getDayTarget(30)
-	rs.getDayTarget(31)
-	rs.getDayTarget(32)
-
 	//amt := cfg.TotalUsers
 	//
 	//for day := 0; day < cfg.RunningDays; day++ {
@@ -140,6 +141,11 @@ func (rs *RecordService) init() {
 
 	rs.logRefreshDetail()
 	zap.S().Infof("当前小时刷新间隔：%ds", rs.refreshInterval/1000)
+}
+
+// GetRecord 为了给test使用的
+func (rs *RecordService) GetRecord() *data.Record {
+	return rs.record
 }
 
 func (rs *RecordService) randomTargetFactor() {

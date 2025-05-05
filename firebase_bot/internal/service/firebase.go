@@ -4,14 +4,18 @@ import (
 	"firebase_bot/internal/conf"
 	"firebase_bot/internal/data"
 	"firebase_bot/internal/firebase"
+	"github.com/dashfun_web3/common/snowflake"
 	"github.com/dashfun_web3/common/tools"
 	"github.com/dashfun_web3/common/tools/collections"
+	"github.com/dashfun_web3/common_data"
+	"strconv"
 	"time"
 )
 
 type FirebaseService struct {
 	schedule *tools.Scheduler
 	clients  collections.Map[string, *firebase.FirebaseUser]
+	idGen    *snowflake.Worker
 }
 
 func NewFirebaseService(schedule *tools.Scheduler) *FirebaseService {
@@ -27,6 +31,24 @@ func (fs *FirebaseService) init() {
 	data.UserLoginEvents.On(fs.onUserLogin)
 	data.UserLogoutEvents.On(fs.onUserLogoff)
 	data.NewUserEvents.On(fs.onUserCreated)
+	data.UserPaidEvents.On(fs.onUserPaid)
+	fs.idGen = snowflake.Must(snowflake.GetWorker(common_data.WorkerRechargeId))
+}
+
+func (fs *FirebaseService) nextTxId() string {
+	id := fs.idGen.NextId()
+	return "tx" + strconv.FormatInt(id, 36)
+}
+
+func (fs *FirebaseService) onUserPaid(evt *data.UserPaidEvent) {
+	user := evt.User
+	c, ok := fs.clients.Get(user.GetUID())
+	if !ok {
+		cfg := conf.LC().FAConfig
+		c = firebase.NewFirebaseUser(user, cfg, false)
+		fs.clients.Set(user.GetUID(), c)
+	}
+	c.PaymentReport(evt.Item, evt.Item, "Diamond", "DashFun", fs.nextTxId(), evt.Amount)
 }
 
 func (fs *FirebaseService) onUserCreated(evt *data.NewUserEvent) {

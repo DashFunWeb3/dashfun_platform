@@ -2,6 +2,7 @@ package conf
 
 import (
 	"log"
+	"math/rand"
 	"time"
 )
 
@@ -25,18 +26,33 @@ type KeepUserInc struct {
 	VibratePercent *Range `yaml:"vibrate_percent"` //波动百分比
 }
 
+type PayingAmount struct {
+	Weight int   `yaml:"weight"` //权重
+	Range  Range `yaml:"range"`  //充值金额范围，单位分
+}
+
+type LanguageOption struct {
+	Weight   int    `yaml:"weight"`   //权重
+	Language string `yaml:"language"` //语言
+}
+
 type BotConfig struct {
-	TotalPercent       int             `yaml:"total_percent"`        //全局分摊百分比
-	TotalPercentRandom int             `yaml:"total_percent_random"` //随机浮动百分比上限
-	TargetMAU          int             `yaml:"target_mau"`           //目标 MAU
-	DailyUsersInc      []*DailyUserInc `yaml:"daily_users_inc"`      // 30天内的新增设置
-	KeepUserInc        *KeepUserInc    `yaml:"keep_user_inc"`        // 30天之后保持MAU的新增设置
-	Retention          []int           `yaml:"retention"`            //留存率，次日，7日，30日留存率，长度应符合3
-	StartDate          string          `yaml:"start_date"`           //刷新开始的日期时间，格式为 YYYY-MM-DD HH:MM:SS，UTC
-	RunningTimezone    string          `yaml:"running_timezone"`     //运行时区,IANA 时区名
-	Platforms          []string        `yaml:"platforms"`            //平台列表
-	PlatformPercent    []int           `yaml:"platform_percent"`     //平台分摊百分比
-	TimeSetting        map[int]int     `yaml:"time_setting"`         //各个时间段人数的比例配置,单位千分之，长度应符合24小时
+	TotalPercent       int               `yaml:"total_percent"`        //全局分摊百分比
+	TotalPercentRandom int               `yaml:"total_percent_random"` //随机浮动百分比上限
+	TargetMAU          int               `yaml:"target_mau"`           //目标 MAU
+	DailyUsersInc      []*DailyUserInc   `yaml:"daily_users_inc"`      // 30天内的新增设置
+	KeepUserInc        *KeepUserInc      `yaml:"keep_user_inc"`        // 30天之后保持MAU的新增设置
+	Retention          []int             `yaml:"retention"`            //留存率，次日，7日，30日留存率，长度应符合3
+	StartDate          string            `yaml:"start_date"`           //刷新开始的日期时间，格式为 YYYY-MM-DD HH:MM:SS，UTC
+	RunningTimezone    string            `yaml:"running_timezone"`     //运行时区,IANA 时区名
+	Platforms          []string          `yaml:"platforms"`            //平台列表
+	PlatformPercent    []int             `yaml:"platform_percent"`     //平台分摊百分比
+	TimeSetting        map[int]int       `yaml:"time_setting"`         //各个时间段人数的比例配置,单位千分之，长度应符合24小时
+	TopUpOptions       []int             `yaml:"topup_options"`        //充值选项，充值金额的范围，单位分
+	TopUpItems         []string          `yaml:"topup_items"`          //充值道具列表
+	PayingUserRate     []int             `yaml:"paying_user_rate"`     //付费率设置，分别为7日和30日的付费率，单位万分之
+	PayingAmount       []PayingAmount    `yaml:"paying_amount"`        //充值金额设置，充值金额的范围，单位分
+	LanguageOptions    []*LanguageOption `yaml:"language_options"`     //语言选项，语言和权重
 
 	//以下是旧的参数，不需要了
 	//deprecated
@@ -89,4 +105,67 @@ func (b *BotConfig) StartTime() time.Time {
 	}
 
 	return time.Date(startTime.Year(), startTime.Month(), startTime.Day(), startTime.Hour(), 0, 0, 0, l)
+}
+
+func (b *BotConfig) RandomPayingAmount() *PayingAmount {
+	cfg := b
+	totalWeight := 0
+	for _, amount := range cfg.PayingAmount {
+		totalWeight += amount.Weight
+	}
+
+	rnd := rand.Intn(totalWeight)
+	currentWeight := 0
+
+	for _, amount := range cfg.PayingAmount {
+		currentWeight += amount.Weight
+		if rnd < currentWeight {
+			return &amount
+		}
+	}
+
+	return nil
+}
+
+// RandomTopUpOption 随机选择一个小于payAmount的充值选项
+func (b *BotConfig) RandomTopUpOption(payAmount int) int {
+	cfg := b
+	var validOptions []int
+	for _, option := range cfg.TopUpOptions {
+		if option <= payAmount {
+			validOptions = append(validOptions, option)
+		}
+	}
+
+	if len(validOptions) == 0 {
+		return 0 // 如果没有符合条件的选项，返回 0
+	}
+
+	return validOptions[rand.Intn(len(validOptions))]
+}
+
+// ClosestTopUpOption 返回最接近的充值选项
+func (b *BotConfig) ClosestTopUpOption(payAmount int) int {
+	cfg := b
+	closest := -1
+	for _, option := range cfg.TopUpOptions {
+		if option <= payAmount && (closest == -1 || payAmount-option < payAmount-closest) {
+			closest = option
+		}
+	}
+	return closest
+}
+
+// TopUpItemName 返回充值道具名称
+func (b *BotConfig) TopUpItemName(payAmount int) string {
+	for idx, option := range b.TopUpOptions {
+		if option == payAmount {
+			if idx < len(b.TopUpItems) {
+				return b.TopUpItems[idx]
+			}
+
+		}
+	}
+	//如果没有道具名称，则返回充值金额
+	return string(rune(payAmount)) + " USD"
 }

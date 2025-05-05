@@ -26,8 +26,41 @@ bot_config:
   platforms: [ windows, mac, android, ios ]
   platform_percent: [ 2,5,60,33 ]
 
+  language_options:
+    - {
+      weight: 4831,
+      language: en-US
+    }
+    - {
+      weight: 4157,
+      language: id-ID
+    }
+    - {
+      weight: 562,
+      language: vi-VN
+    }
+    - {
+      weight: 337,
+      language: zh-CN
+    }
+    - {
+      weight: 56,
+      language: tr-TR
+    }
+    - {
+      weight: 30,
+      language: ru-RU
+    }
+    - {
+      weight: 20,
+      language: ko-KR
+    }
+    - {
+      weight: 7,
+      language: ja-JP
+    }
   # 目标MAU
-  target_mau: 100000
+  target_mau: 1000000
   # 日新增设置，这里只设定30天之内的，必须覆盖1-30天，程序内不检测缺失
   daily_users_inc:
     # 1-7天的新增人数，总百分比，以及每日比例
@@ -93,6 +126,29 @@ bot_config:
     21: 110
     22: 100
     23: 50
+
+  # 充值额度可选项
+  topup_options: [ 199, 299, 498, 696, 994, 1979, 2954, 4899, 9699, 19099, 46999, 92499, 181999, 269999 ]
+  # 充值额度对应的项目名字，必须和充值额度选项的长度一致
+  topup_items: [ "100_Diamond","150_Diamond", "250_Diamond", "350_Diamond", "500_Diamond", "1000_Diamond", "1500_Diamond", "2500_Diamond", "5000_Diamond", "10000_Diamond", "20000_Diamond", "50000_Diamond", "100000_Diamond", "150000_Diamond" ]
+  # 7日和30日付费率, 0.74%和1.18%(7日也算在30日付费率里，所以配置时候，30日的目标几率应减去7日的)，填入单位为万分之
+  paying_user_rate: [ 174, 24 ]
+  paying_amount:
+    - {
+      #大R，0.05%，平均付费2000
+      weight: 50,
+      range: { min: 1000, max: 3000 },
+    }
+    - {
+      #中R，10.25%，平均付费300
+      weight: 1025,
+      range: { min: 100, max: 500 },
+    }
+    - {
+      #小R，89.25%，平均付费20
+      weight: 8925,
+      range: { min: 2, max: 38 },
+    }
 
 mongo_cfg:
   source: mongodb://127.0.0.1:27017/?maxPoolSize=20
