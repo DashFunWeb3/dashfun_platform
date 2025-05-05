@@ -49,15 +49,15 @@ type EnvCfg struct {
 }
 
 func (e *EnvCfg) IsProd() bool {
-	return e.Env == "prod"
+	return e.Env == env.Prod
 }
 
 func (e *EnvCfg) IsDev() bool {
-	return e.Env == "dev"
+	return e.Env == env.Dev
 }
 
 func (e *EnvCfg) IsTest() bool {
-	return e.Env == "test"
+	return e.Env == env.Test
 }
 
 func LoadConfigFromFile(confFile, secretFile string, conf interface{}) error {
