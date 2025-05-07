@@ -48,7 +48,7 @@ func (fs *FirebaseService) onUserPaid(evt *data.UserPaidEvent) {
 		c = firebase.NewFirebaseUser(user, cfg, false)
 		fs.clients.Set(user.GetUID(), c)
 	}
-	c.PaymentReport(evt.Item, evt.Item, "Diamond", "DashFun", fs.nextTxId(), evt.Amount)
+	c.PaymentReport(evt.Item, "DashFun", fs.nextTxId(), evt.Price)
 }
 
 func (fs *FirebaseService) onUserCreated(evt *data.NewUserEvent) {

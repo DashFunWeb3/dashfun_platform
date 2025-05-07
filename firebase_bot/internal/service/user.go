@@ -150,9 +150,9 @@ func (u *UserService) randomBehaviours() []*bot.UserBehaviour {
 		},
 	})
 
-	//if conf.LC().EnvCfg.IsDev() {
-	//	bs[0].ActiveSetting.PayAmount = conf.LC().BotConfig.RandomTopUpOption(9999999)
-	//}
+	if conf.LC().EnvCfg.IsDev() {
+		bs[0].ActiveSetting.PayAmount = conf.LC().BotConfig.RandomTopUpOption(9999999)
+	}
 
 	for d := 2; d <= 90; d++ {
 		retention := u.retention[d]

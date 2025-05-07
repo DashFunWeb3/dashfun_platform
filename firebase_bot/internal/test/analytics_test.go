@@ -30,7 +30,7 @@ func TestFirebase(t *testing.T) {
 	w := snowflake.Must(snowflake.GetWorker(common_data.WorkerRechargeId))
 	txId := "tx" + w.NextStrId()
 
-	fu.PaymentReport("test_1", "100 Diamonds", "Diamond", "DashFun", txId, 199)
+	fu.PaymentReport("test_1", "DashFun", txId, 199)
 
 	if err != nil {
 		t.Fatalf("Failed to create Firebase Analytics: %v", err)

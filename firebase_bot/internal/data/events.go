@@ -22,10 +22,10 @@ type NewUserEvent struct {
 }
 
 type UserPaidEvent struct {
-	User   *User
-	Day    int
-	Amount int
-	Item   string
+	User  *User
+	Day   int
+	Price int
+	Item  string
 }
 
 func NewUserLoginEvent(user *User) *UserLoginEvent {
@@ -46,12 +46,12 @@ func NewNewUserEvent(user *User) *NewUserEvent {
 	}
 }
 
-func NewPaidEvent(user *User, day int, amount int, item string) *UserPaidEvent {
+func NewPaidEvent(user *User, day int, price int, item string) *UserPaidEvent {
 	return &UserPaidEvent{
-		User:   user,
-		Day:    day,
-		Amount: amount,
-		Item:   item,
+		User:  user,
+		Day:   day,
+		Price: price,
+		Item:  item,
 	}
 }
 

@@ -93,7 +93,6 @@ func (fa *Analytics) sendEvent(event map[string]interface{}) error {
 		"tid": fa.Config.MeasurementID,
 		"cid": fa.Options.ClientID,
 		"sid": fa.Options.SessionID,
-		"uid": fa.Options.UserId,
 		"_s":  strconv.Itoa(fa.SequenceNr),
 		"seg": "1",
 	}
@@ -132,7 +131,7 @@ func (fa *Analytics) sendEvent(event map[string]interface{}) error {
 	if fa.SequenceNr == 2 {
 		args["_ss"] = "1"
 		if !fa.Options.IsReturningUser {
-			args["_fv"] = "2"
+			args["_fv"] = "1"
 		}
 	}
 
@@ -198,6 +197,7 @@ func (fa *Analytics) parseEvent(name string, params map[string]interface{}) (map
 			default:
 				paramKey = "ep." + k
 			}
+			//paramKey = k
 		}
 		m[paramKey] = v
 	}

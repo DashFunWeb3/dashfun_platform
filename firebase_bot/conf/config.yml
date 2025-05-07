@@ -5,6 +5,7 @@ log_file: logs/fa_bot.log
 
 fa_config:
   debug: false
+  log_url: false
   app_name: DashFun
   app_version: v1.0.0
   measurement_id: G-5NBE95FF88

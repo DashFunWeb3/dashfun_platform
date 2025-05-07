@@ -133,20 +133,21 @@ func (fu *FirebaseUser) onEnterPage(page *bot.PageViewSetting) {
 	}
 }
 
-func (fu *FirebaseUser) PaymentReport(itemId, itemTitle, category, brand, txId string, price int) {
+// PaymentReport 充值报告
+// price 充值金额，单位分
+func (fu *FirebaseUser) PaymentReport(itemName, affiliation, txId string, price int) {
 
 	item := &common.M{
-		"id":       itemId,
-		"name":     itemTitle,
-		"category": category,
-		"brand":    brand,
-		"price":    price, //fmt.Sprintf("%.2f", float64(price)/100),
+		"name":        itemName,
+		"price":       float64(price) / 100,
+		"affiliation": affiliation,
+		"quantity":    1,
 	}
 	items := make([]common.M, 1)
 	items[0] = *item
 	params := &common.M{
 		"cu":             "USD",
-		"value":          price, //fmt.Sprintf("%.2f", float64(price)/100),
+		"value":          float64(price) / 100,
 		"transaction_id": txId,
 		"items":          items,
 		"dl":             bot.GetPageUrl("/game-center/recharge"),
@@ -162,8 +163,9 @@ func (fu *FirebaseUser) reportCurrentPage() {
 	p := fu.currPage
 	//上报当前页
 	fu.fa.LogEvent("page_view", common.M{"dl": bot.GetPageUrl(p.Url), "dt": p.Title, "method": "Telegram"})
-	fu.fa.LogEvent("user_engagement", common.M{"engagement_time_msec": t})
-
+	if fu.LatestReportTime > 0 {
+		fu.fa.LogEvent("user_engagement", common.M{"engagement_time_msec": t})
+	}
 	fu.updateReportTime()
 }
 
