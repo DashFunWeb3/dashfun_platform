@@ -240,4 +240,5 @@ var shortEventItemParams = map[string]string{
 	"discount":      "ds",
 	"dl":            "dl",
 	"dt":            "dt",
+	"cu":            "cu",
 }
