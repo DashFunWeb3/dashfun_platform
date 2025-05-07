@@ -141,7 +141,7 @@ func (u *UserService) randomBehaviours() []*bot.UserBehaviour {
 	bs = append(bs, &bot.UserBehaviour{
 		OnlineTimeSetting: bot.OnlineTimeSetting{
 			Min: 1,
-			Max: 30,
+			Max: 20,
 		},
 		ActiveSetting: bot.ActiveSetting{
 			Days:               runningDays,
