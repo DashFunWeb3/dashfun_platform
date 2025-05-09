@@ -40,8 +40,9 @@ func NewRecordService(scheduler *tools.Scheduler, recordRepo repo.RecordRepo) *R
 func (rs *RecordService) onSaveChanged() {
 	cfg := conf.LC().BotConfig
 	rs.recordSave = &data.RecordSave{
-		BatchId:       cfg.BatchId(),
-		AmountSetting: rs.amountSetting,
+		BatchId:         cfg.BatchId(),
+		AmountSetting:   rs.amountSetting,
+		DayRefreshCount: rs.record.DayRefreshCount,
 	}
 	if rs.recordRepo != nil {
 		err := rs.recordRepo.SaveOrUpdate(rs.recordSave)
@@ -112,6 +113,10 @@ func (rs *RecordService) init() {
 		rs.amountSetting = append(day30amount, save.AmountSetting[len(day30amount):]...)
 	} else {
 		rs.amountSetting = day30amount
+	}
+
+	if save != nil && save.DayRefreshCount != nil {
+		rs.record.DayRefreshCount = save.DayRefreshCount
 	}
 
 	rs.onSaveChanged()
@@ -192,6 +197,9 @@ func (rs *RecordService) checkHourOfDay() {
 	}
 }
 func (rs *RecordService) logRefreshDetail() {
+	if rs.GetRefreshDays() < 0 {
+		return
+	}
 	zap.S().Infof("[分摊%d%%] 第%d刷新日\t第%d刷新时段\t当前时间%d点\t当前小时完成量 %d/%d\t今日完成量 %d/%d\t总完成量 %d/%d",
 		rs.getTargetPercent(),
 		rs.GetRefreshDays(),
@@ -228,6 +236,10 @@ func (rs *RecordService) checkRecordCount() {
 // GetDayCount 返回指定刷新日的刷新数量记录
 // day 刷新日, 1-n，0表示取当前天数
 func (rs *RecordService) GetDayCount(day int) []int {
+	if day < 0 {
+		return make([]int, 24)
+
+	}
 	if day == 0 {
 		day = rs.GetRefreshDays()
 	}
@@ -312,6 +324,9 @@ func (rs *RecordService) getDayTarget(d int) int {
 		}
 		rs.onSaveChanged()
 	}
+	if d < 0 {
+		d = 0
+	}
 	return rs.amountSetting[d]
 }
 
@@ -324,8 +339,8 @@ func (rs *RecordService) GetTodaysCount() int {
 // GetTotalTarget 返回总目标量
 func (rs *RecordService) GetTotalTarget() int {
 	total := utils.SumSlice(rs.amountSetting)
-	//return utils.Percent(total, rs.getTargetPercent())
-	return total
+	return utils.Percent(total, rs.getTargetPercent())
+	//return total
 }
 
 // GetTotalCount 返回总完成量
@@ -362,6 +377,7 @@ func (rs *RecordService) GetCurrHourCountTarget() int {
 func (rs *RecordService) RecordOnce() {
 	hs := rs.record.HourOfDay
 	rs.GetDayCount(0)[hs]++
+	rs.onSaveChanged()
 }
 
 // Tick 每50毫秒调用一次

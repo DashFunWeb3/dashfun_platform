@@ -3,8 +3,8 @@ package data
 import "time"
 
 type DayRefreshCount struct {
-	Day       int   // 刷新日，从0开始
-	HourCount []int // 刷新小时信息，0-23，对应每个小时的刷新数量
+	Day       int   `bson:"day"`        // 刷新日，从0开始
+	HourCount []int `bson:"hour_count"` // 刷新小时信息，0-23，对应每个小时的刷新数量
 }
 
 // Record Service, 用于记录已刷用户和产生刷新用户事件，不存库
@@ -33,6 +33,7 @@ func (r *Record) RunningHours() int {
 
 // RecordSave RecordService需要被保存的数据
 type RecordSave struct {
-	BatchId       string `bson:"_id"`            // 批次id
-	AmountSetting []int  `bson:"amount_setting"` // 每天的刷新数量设置
+	BatchId         string            `bson:"_id"`               // 批次id
+	AmountSetting   []int             `bson:"amount_setting"`    // 每天的刷新数量设置
+	DayRefreshCount []DayRefreshCount `bson:"day_refresh_count"` // 每天的刷新数量
 }

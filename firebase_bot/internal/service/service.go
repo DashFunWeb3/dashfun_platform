@@ -10,4 +10,4 @@ func NewUAMgr() *bot.UAMgr {
 	return bot.NewUAMgr(conf.LC().BotConfig.Platforms)
 }
 
-var ProviderSet = wire.NewSet(NewUserService, NewRecordService, NewFirebaseService, NewUAMgr)
+var ProviderSet = wire.NewSet(NewUserService, NewRecordService, NewFirebaseService, NewUAMgr, NewReportService)

@@ -13,4 +13,8 @@ func NewRecordRepo() RecordRepo {
 	return mongo.NewRecordRepo()
 }
 
-var ProviderSet = wire.NewSet(NewUserRepo, NewRecordRepo)
+func NewReportRepo() ReportRepo {
+	return mongo.NewReportRepo()
+}
+
+var ProviderSet = wire.NewSet(NewReportRepo, NewUserRepo, NewRecordRepo)

@@ -37,20 +37,24 @@ type App struct {
 	userService     *service.UserService
 	recordService   *service.RecordService
 	firebaseService *service.FirebaseService
+	reportService   *service.ReportService
 }
 
-func NewApp(userService *service.UserService, recordService *service.RecordService, firebaseService *service.FirebaseService) *App {
+func NewApp(userService *service.UserService, recordService *service.RecordService, firebaseService *service.FirebaseService, reportService *service.ReportService) *App {
 	return &App{
 		userService:     userService,
 		recordService:   recordService,
 		firebaseService: firebaseService,
+		reportService:   reportService,
 	}
 }
 
 func (a *App) Run(ctx context.Context) {
+	a.reportService.Run()
 	a.userService.Run()
 	a.firebaseService.Run()
 	a.recordService.Run()
+
 	for {
 		select {
 		case <-ctx.Done():

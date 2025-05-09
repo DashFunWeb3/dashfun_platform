@@ -23,6 +23,8 @@ func InitApp(ctx context.Context) (*App, error) {
 	recordService := service.NewRecordService(scheduler, recordRepo)
 	userService := service.NewUserService(scheduler, userRepo, uaMgr, recordService)
 	firebaseService := service.NewFirebaseService(scheduler)
-	app := NewApp(userService, recordService, firebaseService)
+	reportRepo := repo.NewReportRepo()
+	reportService := service.NewReportService(reportRepo, scheduler, recordService)
+	app := NewApp(userService, recordService, firebaseService, reportService)
 	return app, nil
 }

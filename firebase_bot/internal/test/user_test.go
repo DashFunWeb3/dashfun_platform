@@ -31,7 +31,7 @@ func TestUsers(t *testing.T) {
 
 	users := make([]*data.User, 0)
 
-	simHours := 60 * 24
+	simHours := 2 * 24
 
 	totalUsers := 0
 

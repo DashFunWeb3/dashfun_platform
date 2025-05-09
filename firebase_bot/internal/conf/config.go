@@ -13,11 +13,27 @@ type AnalyticsConfig struct {
 }
 
 type LocalConfig struct {
-	EnvCfg    *config.EnvCfg      `yaml:"env_cfg"`
-	LogFile   string              `yaml:"log_file"`
-	FAConfig  *AnalyticsConfig    `yaml:"fa_config"`
-	BotConfig *BotConfig          `yaml:"bot_config"`
-	MongoCfg  *config.MongoConfig `yaml:"mongo_cfg"`
+	EnvCfg       *config.EnvCfg      `yaml:"env_cfg"`
+	LogFile      string              `yaml:"log_file"`
+	FAConfig     *AnalyticsConfig    `yaml:"fa_config"`
+	BotConfig    *BotConfig          `yaml:"bot_config"`
+	ReportConfig *ReportConfig       `yaml:"report_config"`
+	MongoCfg     *config.MongoConfig `yaml:"mongo_cfg"`
+}
+
+type ReportMode string
+
+const (
+	ReportModeClient ReportMode = "Client"
+	ReportModeServer ReportMode = "Server"
+	ReportModeBoth   ReportMode = "Both"
+)
+
+type ReportConfig struct {
+	ServerPort int        `yaml:"server_port"`
+	ReportUrl  string     `yaml:"report_url"`
+	ClientKey  string     `yaml:"client_key"`
+	Mode       ReportMode `yaml:"mode"`
 }
 
 var localConfig LocalConfig

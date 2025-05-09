@@ -37,6 +37,7 @@ type LanguageOption struct {
 }
 
 type BotConfig struct {
+	Id                 string            `yaml:"id"`                   //bot的唯一标识
 	TotalPercent       int               `yaml:"total_percent"`        //全局分摊百分比
 	TotalPercentRandom int               `yaml:"total_percent_random"` //随机浮动百分比上限
 	TargetMAU          int               `yaml:"target_mau"`           //目标 MAU
@@ -82,9 +83,9 @@ func (b *BotConfig) ToTime(timestamp int64) time.Time {
 	return time.Unix(timestamp/1000, 0).In(l)
 }
 
-// BatchId 返回批次 ID，以起始日期做为批次 ID
+// BatchId 返回批次 ID，以起始日期UTC时间做为批次 ID
 func (b *BotConfig) BatchId() string {
-	return b.StartTime().Format("2006-01-02")
+	return b.StartTime().UTC().Format("2006-01-02")
 }
 
 // StartTime 返回开始时间，时区为配置文件中的时区，并且精确到小时

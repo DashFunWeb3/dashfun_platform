@@ -11,8 +11,9 @@ fa_config:
   measurement_id: G-5NBE95FF88
 
 bot_config:
+  id: local-test-1
   # 全局分摊百分比
-  total_percent: 100
+  total_percent: 60
   # 随机浮动百分比，3=±3%
   total_percent_random: 3
   # 用户总数
@@ -20,7 +21,7 @@ bot_config:
   # 运行天数
   running_days: 3
   # 开始时间，不填就是当前时间
-  start_date:
+  start_date: 2026-01-01 00:00:00
   # 运行时区,IANA 时区名
   running_timezone: America/Vancouver
   # 平台及用户比例
@@ -150,6 +151,12 @@ bot_config:
       weight: 8925,
       range: { min: 2, max: 38 },
     }
+
+report_config:
+  server_port: 8088
+  report_url: http://localhost:8088/api/v1/bot/report
+  client_key: ${report_client_key}
+  mode: Both
 
 mongo_cfg:
   source: mongodb://127.0.0.1:27017/?maxPoolSize=20
