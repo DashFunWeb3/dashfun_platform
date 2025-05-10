@@ -25,7 +25,7 @@ func NewReportRepo() *ReportRepoImpl {
 }
 
 func (r *ReportRepoImpl) initDB() {
-	c := r.db.Collection("user_data")
+	c := r.db.Collection("report_data")
 	r.c = c
 }
 
