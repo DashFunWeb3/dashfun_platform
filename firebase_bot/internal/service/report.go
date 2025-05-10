@@ -93,7 +93,7 @@ func (s *ReportServer) GetReportHtml() []byte {
 		totalDayDone += bot.DayDone
 		totalPercent += bot.Percent
 		totalTarget += bot.Total
-		totalDayTarget += bot.TotalDone
+		totalDone += bot.TotalDone
 
 		runningDay := 0
 		runningHour := 0
