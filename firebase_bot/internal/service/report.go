@@ -179,11 +179,11 @@ func (c *ReportClient) botReport() {
 
 	client := &http.Client{}
 	resp, err := client.Do(req)
-	defer resp.Body.Close()
 	if err != nil {
 		zap.S().Errorw("ReportClient botReport http.Do error", "error", err)
 		return
 	}
+	defer resp.Body.Close()
 
 }
 
