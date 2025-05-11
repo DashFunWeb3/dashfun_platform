@@ -54,7 +54,7 @@ func (s *ReportServer) GetReportHtml() []byte {
 		return nil
 	}
 
-	str := `
+	style := `
 <style>
 	table {
 		width: auto;
@@ -69,7 +69,7 @@ func (s *ReportServer) GetReportHtml() []byte {
 </style>
 `
 
-	str += fmt.Sprintf("## Bot List\n\n")
+	str := fmt.Sprintf("## Bot List\n\n")
 	str += fmt.Sprintf("| BotId | BatchId | 全局分摊比例 | 运行时长 | 当日完成情况 | 总体完成情况 | 状态 \n")
 	str += fmt.Sprintf("| --- | --- | :---: | :---: | :---: | :---: | :---: \n")
 
@@ -107,8 +107,19 @@ func (s *ReportServer) GetReportHtml() []byte {
 
 	str += fmt.Sprintf("| %s | %s | %d%% |  | %d/%d | %d/%d |  \n", "**Total**", "", totalPercent, totalDayDone, totalDayTarget, totalDone, totalTarget)
 
-	html := markdown.ToHTML([]byte(str), nil, nil)
-	return html
+	htmlContent := markdown.ToHTML([]byte(str), nil, nil)
+
+	fullPage := `<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="10">
+<title>Markdown Page</title>
+` + style + `
+</head><body>
+` + string(htmlContent) + `
+</body></html>`
+
+	return []byte(fullPage)
 }
 
 func (s *ReportServer) Run() {
