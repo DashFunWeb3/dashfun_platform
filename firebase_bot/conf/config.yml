@@ -157,6 +157,7 @@ report_config:
   report_url: http://localhost:8088/api/v1/bot/report
   client_key: ${report_client_key}
   mode: Both
+  ip_whitelist: ["96.49.252.182"]
 
 mongo_cfg:
   source: mongodb://127.0.0.1:27017/?maxPoolSize=20

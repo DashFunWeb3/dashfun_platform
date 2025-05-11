@@ -30,10 +30,11 @@ const (
 )
 
 type ReportConfig struct {
-	ServerPort int        `yaml:"server_port"`
-	ReportUrl  string     `yaml:"report_url"`
-	ClientKey  string     `yaml:"client_key"`
-	Mode       ReportMode `yaml:"mode"`
+	ServerPort  int        `yaml:"server_port"`
+	ReportUrl   string     `yaml:"report_url"`
+	ClientKey   string     `yaml:"client_key"`
+	Mode        ReportMode `yaml:"mode"`
+	IpWhitelist []string   `yaml:"ip_whitelist"`
 }
 
 var localConfig LocalConfig

@@ -48,11 +48,28 @@ func RegisterBotApi(webService *web.Service, reportServer *ReportServer) {
 func apiCheckAuthorizeWrapper(handler func(c *gin.Context)) func(c *gin.Context) {
 	return func(c *gin.Context) {
 		cfg := conf.LC().ReportConfig
+
+		needKey := true
+
+		if c.ClientIP() == "127.0.0.1" || c.ClientIP() == "::1" {
+			needKey = false
+		}
+
+		if needKey {
+			for _, s := range cfg.IpWhitelist {
+				if s == c.ClientIP() {
+					needKey = false
+					break
+				}
+			}
+		}
+
 		clientKey := c.GetHeader("client_key")
-		if clientKey != cfg.ClientKey {
+		if needKey && clientKey != cfg.ClientKey {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized"})
 			return
 		}
+
 		if handler != nil {
 			handler(c)
 		}
