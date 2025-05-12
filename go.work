@@ -7,5 +7,4 @@ use (
 	./common
 	./common_data
 	./leaderboardcenter
-	./firebase_bot
 )
