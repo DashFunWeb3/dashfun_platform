@@ -12,6 +12,10 @@ var (
 	ErrUserPhotoNotExist          = newError("user photo not exist")
 	ErrPaymentNotEnoughBalance    = newError("not enough balance")
 
+	ErrAccountNotFound          = newError("account not found")
+	ErrAccountAlreadyExists     = newError("account already exists")
+	ErrAccountPasswordIncorrect = newError("incorrect username or password")
+
 	ErrUnknownChannel      = newError("unknown channel")
 	ErrChannelInfoNotFound = newError("channel info not found")
 

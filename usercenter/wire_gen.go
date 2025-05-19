@@ -25,7 +25,10 @@ func InitApp(ctx context.Context) (*App, error) {
 	userService := service.NewUserService(userRepo, userChannelRepo, sessionService, avatarService)
 	serverUserService := server.NewUserService(userService, sessionService, avatarService)
 	healthService := server.NewHealthService()
-	grpcServer := server.NewGRPCServer(serverUserService, healthService)
+	accountRepo := repo.NewAccountRepo()
+	accountService := service.NewAccountService(accountRepo)
+	serverAccountService := server.NewAccountService(accountService)
+	grpcServer := server.NewGRPCServer(serverUserService, healthService, serverAccountService)
 	app := NewApp(grpcServer)
 	return app, nil
 }

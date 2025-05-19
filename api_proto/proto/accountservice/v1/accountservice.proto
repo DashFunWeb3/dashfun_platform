@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package v1;
+
+option go_package = "github.com/dashfun_web3/api_proto/gen/accountservice/v1;v1";
+option java_multiple_files = true;
+option java_package = "com.dashfun.api_proto.api.accountservice.v1";
+option java_outer_classname = "AccountServiceProtoV1";
+
+import "google/protobuf/empty.proto";
+
+message AccountLoginRequest {
+  string username = 1; // 用户名
+  string password = 2; // 密码
+  int32 type = 3; // 账号类型  详见common_data.DashFunAccountType
+}
+
+message AccountLoginResponse {
+  string accountId = 1; // 用户ID
+  int32 status = 2; // 登录状态 详见common_data.DashFunAccountStatus
+}
+
+message CreateAccRequest {
+  string username = 1; // 用户名
+  string password = 2; // 密码
+  int32 type = 3; // 账号类型 详见common_data.DashFunAccountType
+}
+
+message CreateAccResponse {
+  string accountId = 1; // 账号ID
+  int32 type = 2; // 账号类型
+}
+
+service AccountService {
+  rpc CreateAccount(CreateAccRequest) returns (CreateAccResponse); // 创建账号
+  rpc AccountLogin(AccountLoginRequest) returns (AccountLoginResponse);  // 登录账号
+}

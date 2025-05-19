@@ -15,4 +15,9 @@ func NewUserChannelRepo() UserChannelRepo {
 	return r
 }
 
-var ProviderSet = wire.NewSet(NewUserRepo, NewUserChannelRepo)
+func NewAccountRepo() AccountRepo {
+	r := mongo.NewAccountRepo()
+	return r
+}
+
+var ProviderSet = wire.NewSet(NewUserRepo, NewUserChannelRepo, NewAccountRepo)
