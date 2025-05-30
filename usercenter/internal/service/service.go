@@ -2,4 +2,5 @@ package service
 
 import "github.com/google/wire"
 
-var ProviderSet = wire.NewSet(NewUserService, NewSessionService, NewAvatarService, NewAccountService)
+var ProviderSet = wire.NewSet(NewUserService, NewSessionService, NewAvatarService,
+	NewAccountService, NewVerifyCodeService, NewPinPointService)

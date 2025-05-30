@@ -20,18 +20,21 @@ type UserService struct {
 	userChannelRepo repo.UserChannelRepo
 	session         *SessionService
 	avatarService   *AvatarService
+	accountService  *AccountService
 	idGen           *snowflake.Worker
 	processors      map[common_data.DashFunUserFrom]channel_processor.ChannelProcessor
 }
 
-func NewUserService(userRepo repo.UserRepo, userChannelRepo repo.UserChannelRepo, sessionService *SessionService, avatarService *AvatarService) *UserService {
-	s := &UserService{userRepo: userRepo, session: sessionService, userChannelRepo: userChannelRepo, avatarService: avatarService}
+func NewUserService(userRepo repo.UserRepo, userChannelRepo repo.UserChannelRepo, sessionService *SessionService, avatarService *AvatarService, accountService *AccountService) *UserService {
+	s := &UserService{userRepo: userRepo, session: sessionService, userChannelRepo: userChannelRepo, avatarService: avatarService, accountService: accountService}
 	s.processors = make(map[common_data.DashFunUserFrom]channel_processor.ChannelProcessor)
 	s.idGen = snowflake.Must(snowflake.GetWorker(common_data.WorkerUserId))
 
 	// init channel processors
 	tgProcessor := channel_processor.TGChannelProcessor{}
+	ducProcessor := channel_processor.DUCChannelProcessor{}
 	s.processors[common_data.DF_UserFrom_TG] = &tgProcessor
+	s.processors[common_data.DF_UserFrom_UserCenter] = &ducProcessor
 	return s
 }
 

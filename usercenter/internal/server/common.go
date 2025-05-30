@@ -41,6 +41,8 @@ func GetAuthDataFromContext(ctx context.Context) (from common_data.DashFunUserFr
 	switch method {
 	case "tma":
 		from = common_data.DF_UserFrom_TG
+	case "duc":
+		from = common_data.DF_UserFrom_UserCenter
 	default:
 		return 0, "", apperrors.ErrUnknownChannel
 	}

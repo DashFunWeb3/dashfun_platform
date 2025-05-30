@@ -15,6 +15,8 @@ var (
 	ErrAccountNotFound          = newError("account not found")
 	ErrAccountAlreadyExists     = newError("account already exists")
 	ErrAccountPasswordIncorrect = newError("incorrect username or password")
+	ErrAccountFrozen            = newError("account frozen")
+	ErrAccountUnvalidated       = newError("account unvalidated")
 
 	ErrUnknownChannel      = newError("unknown channel")
 	ErrChannelInfoNotFound = newError("channel info not found")
@@ -28,6 +30,15 @@ var (
 	ErrLeaderboardNotExisted          = newError("leaderboard not existed")
 	ErrLeaderboardExisted             = newError("leaderboard existed")
 	ErrLeaderboardProcessorNotExisted = newError("leaderboard processor not existed")
+
+	ErrVerifyCodeNotFound        = newError("verify code not found")
+	ErrVerifyCodeExpired         = newError("verify code expired")
+	ErrVerifyCodeInvalid         = newError("verify code incorrect")
+	ErrVerifyCodeTooManyRequests = newError("too many requests, please try again later")
+	ErrTokenInvalid              = newError("token invalid")
+	ErrTokenExpired              = newError("token expired")
+
+	ErrOperationNotSupported = newError("operation not supported")
 )
 
 func newError(msg string) error {

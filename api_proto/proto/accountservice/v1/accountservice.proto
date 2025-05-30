@@ -17,7 +17,11 @@ message AccountLoginRequest {
 
 message AccountLoginResponse {
   string accountId = 1; // 用户ID
-  int32 status = 2; // 登录状态 详见common_data.DashFunAccountStatus
+  string username = 2; // 用户名
+  int32 status = 3; // 登录状态 详见common_data.DashFunAccountStatus
+  int32 type = 4; // 账号类型 详见common_data.DashFunAccountType
+  string token = 5;// 登录token
+  string displayName = 6; // 显示名称
 }
 
 message CreateAccRequest {
@@ -28,10 +32,44 @@ message CreateAccRequest {
 
 message CreateAccResponse {
   string accountId = 1; // 账号ID
-  int32 type = 2; // 账号类型
+  string username = 2; // 用户名
+  int32 type = 3; // 账号类型
+}
+
+message AccRequest{
+  string accountId = 1; // 账号ID
+}
+
+message VerifyEmailRequest {
+  string accountId = 1; // 账号ID
+  string verifyCode = 2; // 验证码
+}
+
+message CheckTokenRequest {
+  string token = 1; // token
+  string accountId = 2;// 账号ID
+  int32 type = 3; // 账号类型
+}
+
+message ResetPasswordCheck {
+  string username = 1; // 用户名
+  int32 type = 2; // 账号类型 详见common_data.DashFunAccountType
+}
+
+message ResetPasswordReset{
+  string username = 1; // 用户名
+  int32 type = 2;// 账号类型 详见common_data.DashFunAccountType
+  string code = 3; // 验证码
+  string password = 4; // 新密码
 }
 
 service AccountService {
   rpc CreateAccount(CreateAccRequest) returns (CreateAccResponse); // 创建账号
   rpc AccountLogin(AccountLoginRequest) returns (AccountLoginResponse);  // 登录账号
+  rpc RequestSendVerifyEmail(AccRequest) returns (google.protobuf.Empty); // 发送验证邮件
+  rpc VerifyEmail(VerifyEmailRequest) returns (AccountLoginResponse); // 验证邮件
+  rpc CheckToken(CheckTokenRequest) returns (AccountLoginResponse); // 检查token，如果token有效，返回新的token
+
+  rpc RequestResetPassword(ResetPasswordCheck) returns (google.protobuf.Empty); // 请求重置密码
+  rpc ResetPassword(ResetPasswordReset) returns (google.protobuf.Empty); // 重置密码
 }

@@ -10,6 +10,7 @@ message DashFunAccountPb {
   int32 type = 2; // 账号类型
   string username = 3; // 账号名称
   string password = 4; // 账号密码
-  string createTime = 5; // 创建时间
-  int32 status = 6; // 账号状态
+  string email = 5; // 账号邮箱
+  string createTime = 6; // 创建时间
+  int32 status = 7; // 账号状态
 }

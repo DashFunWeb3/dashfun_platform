@@ -14,3 +14,7 @@ nacos_cfg:
   server_addr: 127.0.0.1
   port: 8848
   rpc_port: 9848
+
+aws_pinpoint:
+  key_id: ${aws_pinpoint_access_key_id}
+  secret: ${aws_pinpoint_access_key}
