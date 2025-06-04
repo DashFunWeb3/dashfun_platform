@@ -8,7 +8,9 @@ import (
 	"github.com/dashfun_web3/common_data"
 	"github.com/dashfun_web3/usercenter/internal/conf"
 	"github.com/dashfun_web3/usercenter/internal/repo"
+	"net/url"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -45,7 +47,7 @@ func (s *AccountService) CreateEmailAccount(username, password string) (*common_
 	}
 
 	account := &common_data.DashFunAccount{
-		Id:          s.newAccountId(),
+		//Id:          s.newAccountId(),
 		Type:        common_data.DashFunAccountTypeEmail,
 		Username:    username,
 		Password:    password,
@@ -55,12 +57,43 @@ func (s *AccountService) CreateEmailAccount(username, password string) (*common_
 		Status:      common_data.DashFunAccountStatusUnvalidated,
 	}
 
-	account, err := s.accountRepo.SaveOrUpdate(account)
+	account, err := s.CreateAccount(account)
 	if err != nil {
 		return nil, err
 	}
 
 	return account, nil
+}
+
+func (s *AccountService) CreateAccount(acc *common_data.DashFunAccount) (*common_data.DashFunAccount, error) {
+	acc.Id = s.newAccountId()
+	if strings.TrimSpace(acc.DisplayName) == "" {
+		// If display name is still empty, use the username as display name
+		acc.DisplayName = acc.Id
+	}
+	account, err := s.accountRepo.SaveOrUpdate(acc)
+	if err != nil {
+		return nil, err
+	}
+
+	return account, nil
+}
+func (s *AccountService) DeleteAccount(accountId string) error {
+	acc, err := s.accountRepo.GetAccountById(accountId)
+	if err != nil {
+		return err
+	}
+	if acc == nil {
+		return apperrors.ErrAccountNotFound
+	}
+
+	acc.Status = common_data.DashFunAccountStatusDeleted
+	acc.Username = "DELETED" + acc.Id
+	_, err = s.accountRepo.SaveOrUpdate(acc)
+	if err != nil {
+		return err
+	}
+	return nil
 }
 
 func (s *AccountService) GetAccountById(accountId string) (*common_data.DashFunAccount, error) {
@@ -95,8 +128,57 @@ func (s *AccountService) AccountLogin(username, password string, accType common_
 	processor := GetProcessor(s, accType)
 	acc, err := processor.ProcessAccount(username, password)
 	if err != nil {
+		return acc, err
+	}
+	if acc.Status != common_data.DashFunAccountStatusNormal {
+		return nil, apperrors.ErrAccountNotFound
+	}
+	return acc, nil
+}
+
+func (s *AccountService) VerifyAccountToken(accountId, token string) (*common_data.DashFunAccount, error) {
+	acc, err := s.GetAccountById(accountId)
+	if err != nil {
 		return nil, err
 	}
+
+	if acc.Status != common_data.DashFunAccountStatusNormal {
+		return nil, apperrors.ErrAccountNotFound
+	}
+
+	values, err := url.ParseQuery(token)
+	if err != nil {
+		return nil, err
+	}
+
+	accId := values.Get("accountId")
+	if accId != acc.Id {
+		return nil, apperrors.ErrAccountNotFound
+	}
+
+	authDateStr := values.Get("auth_date")
+	data := map[string]string{
+		"accountId":    accId,
+		"username":     values.Get("username"),
+		"type":         values.Get("type"),
+		"auth_date":    authDateStr,
+		"display_name": values.Get("display_name"),
+	}
+
+	verified := tools.VerifySignedToken(data, conf.RC().TokenSecret, values.Get("hash"))
+	if !verified {
+		return nil, apperrors.ErrTokenInvalid
+	}
+
+	authDate, err := strconv.ParseInt(authDateStr, 10, 64)
+	if err != nil {
+		return nil, apperrors.ErrTokenInvalid
+	}
+
+	if time.Now().Unix()-authDate > 86400 {
+		return nil, apperrors.ErrTokenExpired
+	}
+
 	return acc, nil
 }
 

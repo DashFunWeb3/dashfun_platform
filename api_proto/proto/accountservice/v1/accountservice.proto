@@ -63,6 +63,12 @@ message ResetPasswordReset{
   string password = 4; // 新密码
 }
 
+message DeleteAccountRequest {
+  string token = 1; // token
+  string accountId = 2;// 账号ID
+  int32 type = 3; // 账号类型
+}
+
 service AccountService {
   rpc CreateAccount(CreateAccRequest) returns (CreateAccResponse); // 创建账号
   rpc AccountLogin(AccountLoginRequest) returns (AccountLoginResponse);  // 登录账号
@@ -72,4 +78,6 @@ service AccountService {
 
   rpc RequestResetPassword(ResetPasswordCheck) returns (google.protobuf.Empty); // 请求重置密码
   rpc ResetPassword(ResetPasswordReset) returns (google.protobuf.Empty); // 重置密码
+
+  rpc DeleteAccount(DeleteAccountRequest) returns (google.protobuf.Empty); // 删除账号
 }

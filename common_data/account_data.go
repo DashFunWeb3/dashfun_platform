@@ -14,6 +14,7 @@ type DashFunAccountType int
 const (
 	DashFunAccountTypeEmail    DashFunAccountType = iota + 1 //邮箱
 	DashFunAccountTypeTelegram                               //telegram
+	DashFunAccountTypeAppleId
 )
 
 type DashFunAccount struct {

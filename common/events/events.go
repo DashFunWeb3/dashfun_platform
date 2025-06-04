@@ -27,7 +27,7 @@ func (l *EventListenerList[T]) Add(listener func(T)) {
 
 	ec := EventListenerChan[T]{
 		l:  listener,
-		ch: make(chan T, 1),
+		ch: make(chan T, 100),
 	}
 
 	l.list = append(l.list, ec)

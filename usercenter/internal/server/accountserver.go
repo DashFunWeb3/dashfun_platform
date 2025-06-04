@@ -76,6 +76,18 @@ func (s *AccountService) CheckToken(ctx context.Context, req *v1.CheckTokenReque
 	return makeLoginResponse(account, loginToken), nil
 }
 
+func (s *AccountService) DeleteAccount(ctx context.Context, req *v1.DeleteAccountRequest) (*emptypb.Empty, error) {
+	_, err := s.accountService.CheckToken(req.AccountId, req.Token, common_data.DashFunAccountType(req.Type))
+	if err != nil {
+		return nil, err
+	}
+	err = s.accountService.DeleteAccount(req.AccountId)
+	if err != nil {
+		return nil, err
+	}
+	return &emptypb.Empty{}, nil
+}
+
 func (s *AccountService) RequestResetPassword(ctx context.Context, req *v1.ResetPasswordCheck) (*emptypb.Empty, error) {
 	_, err := s.accountService.RequestResetPassword(req.Username, common_data.DashFunAccountType(req.Type))
 	if err != nil {

@@ -89,7 +89,7 @@ func (d *DUCChannelProcessor) Process(authData string, expIn time.Duration) (dat
 	info := DUCChannelInfo{
 		accId:       userData.AccId,
 		from:        common_data.DF_UserFrom_UserCenter,
-		displayName: userData.Username,
+		displayName: userData.DisplayName,
 		username:    userData.Username,
 		authData:    authData,
 	}
