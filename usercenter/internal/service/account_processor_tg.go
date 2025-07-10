@@ -89,7 +89,8 @@ func (t *tgWebAccountProcessor) CheckToken(accountId, token string) (*common_dat
 	}
 
 	if time.Now().Unix()-authDate > 86400 {
-		return nil, apperrors.ErrTokenExpired
+		// 暂时不考虑超时问题
+		//return nil, apperrors.ErrTokenExpired
 	}
 
 	//tg账号暂时本地不做保存，直接构造Account

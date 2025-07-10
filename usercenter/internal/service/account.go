@@ -176,7 +176,8 @@ func (s *AccountService) VerifyAccountToken(accountId, token string) (*common_da
 	}
 
 	if time.Now().Unix()-authDate > 86400 {
-		return nil, apperrors.ErrTokenExpired
+		// 暂时不考虑超时问题
+		//return nil, apperrors.ErrTokenExpired
 	}
 
 	return acc, nil
